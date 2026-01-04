@@ -1,0 +1,333 @@
+<% include header.html %>
+<link href="/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+<link rel="stylesheet" type="text/css" href="/stylesheets/style.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/header.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/product.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/hornInfo.css" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+</head>
+<body>
+
+<div id="wrap" >
+
+    <div id="header">
+        <% include topbox.html %>
+        <div class="titleBck row">
+            <div class="col-xs-7 col-md-7">
+                <ul style="padding: 60px 0px 10px 260px ">
+                    <li id="title">星云精准测试-Horn</li>
+                    <li id="Intro">
+                        <div >
+                            针对JAVA语言编写的控制系统<br>Android、J2EE环境(平台)
+                        </div>
+                        <div>
+                            可支持1000人以上的团队并发<br>使用、数据协同汇总和分析
+                        </div>
+                    </li>
+                    <div style="text-align:left;padding-top: 15px">
+                        <a href="/accountType.html" style="display: none"><input id="btn_download" type="button" class="btn btn_down" value="免费试用"></a>
+<!--                        <a href="/video_online" ><input id="btn_video" type="button" class="btn btn_down" value="观看视频"></a>-->
+                        <input id="btn_video" type="button" class="btn btn_down" value="观看视频" onclick="showTip()">
+                    </div>
+                </ul>
+            </div>
+            <div class="col-xs-5 col-md-5"></div>
+        </div>
+    </div>
+
+    <div>
+        <div style="background:#f4f6f8; font-size:28px; color:#1b1c48;" class="row">
+            <div class="col-xs-4 col-md-4"></div>
+            <div class="col-xs-4 col-md-4">
+                <ul class="nav nav-pills myTab">
+                    <li class="active col-xs-5 col-md-5" id="li_J2EE">
+                        <a data-toggle="tab" href="#J2EE">J2EE</a>
+                    </li>
+                    <li class="col-xs-5 col-md-5" id="li_Adorid">
+                        <a data-toggle="tab" href="#Adorid">Android</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-xs-4 col-md-4"></div>
+        </div>
+
+        <div class="tab-content" >
+            <div id="J2EE" class="tab-pane fade in active">
+                <div  class="item_1">
+                    <div style="margin: auto auto">
+                        <div class="row">
+                            <div class="col-xs-1 col-md-2"></div>
+                            <div class="col-xs-10 col-md-8">
+                                <div class="row">
+                                    <div class="col-xs-4 col-md-4" style=" border-right: 2px solid #01347A;border-bottom: 2px solid #01347A;height:250px;">
+                                        <div class="t_span">软件质量分析与管理</div>
+                                        <p class="t_p">所有的数据录入，采用“软件示波器”，执行用例时对应的程序运行逻辑会自动、支持将测试用例和海量的代码执行信息自动关联，进行实时的数据采集和分析。</p>
+                                    </div>
+                                    <div  class="col-xs-4 col-md-4" style=" border-right: 2px solid #01347A;border-bottom: 2px solid #01347A;height:250px;">
+                                        <div class="t_span">可视化测试系统</div>
+                                        <p class="t_p">支持对各种覆盖率的计算可视化，对每种覆盖率的计算结果给出可视化的直观计算过程。自动记录崩溃发生时刻之前程序执行的详细路径信息，捕获难以重现的缺陷并快速解决。</p>
+                                    </div>
+                                    <div  class="col-xs-4 col-md-4" style=" border-bottom: 2px solid #01347A;height:250px;">
+                                        <div class="t_span">企业私有云管理</div>
+                                        <p class="t_p">实时的企业私有云端web测试报表，只要通过浏览器登录测试系统，选择需要跟踪的项目，就可以实时的对整个测试的质量、进度、人员进行精准的分析和管理。</p>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-xs-4 col-md-4" style=" border-right: 2px solid #01347A;height: 250px">
+                                        <div class="t_span">测试漏洞检出</div>
+                                        <p class="t_p">通过静态、动态指标的综合分析，在大量的程序模块中，通过计算直接筛选潜在的高危测试漏洞，可以再短期内确定高危漏洞模块针对性的解决帮助用户快速找到严重缺陷。</p>
+                                    </div>
+                                    <div class="col-xs-4 col-md-4" style=" border-right: 2px solid #01347A;height: 250px">
+                                        <div class="t_span">智能缺陷定位</div>
+                                        <p class="t_p">通过测试人员在功能测试阶段标记的用例执行状态，以及软件示波器自动记录的程序运行频谱，自动分析出现的代码块。列出的可疑代码可直接通过测试过程给出，提升测试的价值。</p>
+                                    </div>
+                                    <div class="col-xs-4 col-md-4" style="height: 250px">
+                                        <div class="t_span">智能回归用例选取</div>
+                                        <p class="t_p">在回归测试时，自动筛选测试用例，大大减少了回归测试的时间及风险。降低了传统人工回归分析产生的测试盲点，适应快速的版本迭代周期，适应庞大的工程项目。</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-1 col-md-2"></div>
+                        </div>
+
+                    </div>
+                </div>
+                <div style="height: 20px"></div>
+                <div class="clear"></div>
+                <div  class="j2ee_Bk">
+                    <div class="item_2">
+                        <div class="row">
+                            <div class="col-xs-2 col-md-2"></div>
+                            <div class="col-xs-4 col-md-4">
+                                <div class="verAlign">
+                                    <ul>
+                                        <li class="tit">精准测试用例魔方</li>
+                                        <li class="itro_white">
+                                            <div >
+                                                精准测试体系中，测试用例对应的代码逻辑都可以实现全自动的追溯和存储，因此测试用例就具备了进行深入分析的基础。在精准测试的用例魔方中，通过回归测试用例选取、测试用例聚类分析、测试用最小化，同时辅之以智能缺陷定位技术，赋予强大的分析能力。
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-xs-4 col-md-4">
+                                <div class="verAlign">
+                                    <img src="/images/j2ee/pc3.png" class="pc_img"/>
+                                </div>
+                            </div>
+                            <div class="col-xs-2 col-md-2"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div  class="item_3">
+                    <div class="row">
+                        <div class="col-xs-2 col-md-2"></div>
+                        <div class="col-xs-4 col-md-4">
+                            <div class="verAlign">
+                                <img src="/images/j2ee/pc2.jpg" class="pc_img"/>
+                            </div>
+                        </div>
+                        <div class="col-xs-4 col-md-4">
+                            <div class="verAlign">
+                                <ul>
+                                    <li class="tit3">插桩编译流程与CI集成</li>
+                                    <li class="itro3">
+                                        <div >
+                                            星云测试Horn插装采用脚本配置方式自动对语法进行扫描和插装，在整个插装过程中需要用到星云提供的插件工具。通过与CI集成，在CI编译前通过jenkins调用星云插装插件模块进行必要的数据填充，生成对应的项目插装脚本，即可以通过星云插装插件进行项目插装与编译。
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-xs-2 col-md-2"></div>
+                    </div>
+                </div>
+                <div class="clear"></div>
+                <div  class="j2ee_Bk2">
+                    <div class="item_4">
+                        <div class="row">
+                            <div class="col-xs-2 col-md-2"></div>
+                            <div class="col-xs-4 col-md-4">
+                                <div  class="verAlign">
+                                    <ul>
+                                        <li class="tit4">“静默式”精准测试，让企业无缝完成黑盒测试的升级对接</li>
+                                        <li class="itro">
+                                            <div >
+                                                星云测试Horn插装采用脚本配置方式自动对语法进行扫描和插装，在整个插装过程中需要用到星云提供的插件工具。通过与CI集成，在CI编译前通过jenkins调用星云插装插件模块进行必要的数据填充，生成对应的项目插装脚本，即可以通过星云插装插件进行项目插装与编译。
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-xs-4 col-md-4">
+                                <div  class="verAlign">
+                                    <img src="/images/j2ee/pc1.png" class="pc_img"/>
+                                </div>
+                            </div>
+                            <div class="col-xs-2 col-md-2"></div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div  class="item_5" style="display: none">
+                    <div class="row">
+                        <div class="col-xs-3 col-md-3"></div>
+                        <div class="col-xs-6 col-md-6">
+                            <ul>
+                                <li>
+                                    <p class="sp3">
+                                       立即注册，开始精准测试之旅
+                                    </p>
+                                </li>
+                                <li style="display: none">
+                                    <a href="/accountType.html" ><input  type="button" class="btn btn_down1" value="免费试用"></a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-xs-3 col-md-3"></div>
+
+                    </div>
+                </div>
+            </div>
+            <div id="Adorid" class="tab-pane fade">
+                <div  class="item_1_android">
+                    <div style="text-align: center;font-size: 34px;padding: 10px 0px 30px 0px">多项核心专利技术</div>
+                    <div class="row">
+                        <div class="col-xs-2 col-md-2"></div>
+                        <div class="col-xs-4 col-md-4" style=" border-right: 2px solid #01347A;border-bottom: 2px solid #01347A;height:260px;">
+                            <div class="t_span_android">全数字化、可视化的追踪</div>
+                            <div>
+                                <p class="t_p_android">将高复杂软件如同X光一样，实现全局可视化，颗粒精细度可达 IEC61508和机载航空DO178B/C覆盖率100%的标准要求。就是说，测试工程师对于每个功能按钮的点击在程序内部的执行逻辑，都可以多向追溯并进行360度无死角观测与分析。</p>
+                            </div>
+                        </div>
+                        <div class="col-xs-4 col-md-4" style=" border-bottom: 2px solid #01347A;height:260px;">
+                            <div class="t_span_android">强大的软件运行示波器</div>
+                            <div>
+                                <p class="t_p_android">能够对程序内部运行的逻辑指标实施的输出和可视化，让瞬间的、短暂的程序异常无所遁形，顺利追溯并展现崩溃前的50个逻辑模块及其相应代码，完美解决传统黑盒测试中，关键问题无法复现的痛苦。</p>
+                            </div>
+                        </div>
+                        <div class="col-xs-2 col-md-2"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-2 col-md-2"></div>
+                        <div  class="col-xs-4 col-md-4" style=" border-right: 2px solid #01347A;height:300px;">
+                            <div class="t_span_android">数据即是资源也是艺术</div>
+                            <p class="t_p_android">可以完美覆盖企业软件产品全生命周期，您可以在聚类分类、过程监控、回归分析等方面，发现令人惊奇的结果，最终产出的测试元数据和大数据挖掘和分析的结果，可以为企业在研发、优化、维护等环节，提供精准、可追溯的宝贵数据资源，企业可以建立模型，用于产品需求预测和知识库管理。</p>
+                        </div>
+                        <div  class="col-xs-4 col-md-4" style="height: 300px">
+                            <div class="t_span_android">完美对接多种测试工具</div>
+                            <p class="t_p_android">星云精准测试产品早在设计初始即 为产品留下丰富的接口，它可以完美集成自动化测试工具、性能测试工具、安全测试工具等。您只要在下班前打开自动化测试任务，星云平台接到指令后，即可以实现晚上自动做精准测试分析，您可以在早上轻松拿到几十份数据详实的白盒测试分析评估报告，满足了互联网企业高速运营、迭代、优化、维护的需要。</p>
+                        </div>
+                        <div class="col-xs-2 col-md-2"></div>
+                    </div>
+                </div>
+                <div class="clear"></div>
+                <div  class="android_Bk1">
+                    <div class="item_6">
+                        <div class="row">
+                            <div class="col-xs-2 col-md-2"></div>
+                            <div class="col-xs-6 col-md-6">
+                                <div class="verAlign">
+                                    <ul style="margin: auto auto">
+                                        <li class="tit">适应各种工作环境</li>
+                                        <li class="itro_white">
+                                            <div >
+                                                <p>星云精准测试Horn—Android Edition本身也具有优秀的移动性和分布性，无论用户在哪里进行测试，是否更换了测试用的PC和测试设备，都会保持测试数据连贯性和一致性。星云测试云本身具有很好的分布性特性，整个研发团队只需要有一个人负责略显复杂的源码编译过程，其他人就可以在远程、不同的PC上、不同的设备上，继续进行测试。</p>
+                                                <p>支持多种模式和移动设备进行通信，USB和无线以及蓝牙。示波器的设计上支持在接收测试数据的过程中无须应用的代码，支持后链接模式，因此它非常适合一些必须在户外进行的移动测试，如车联网系统、运动手环，移动医疗等设备中的应用程序。</p>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-xs-4 col-md-4"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="clear"></div>
+                <div  class="android_Bk2">
+                    <div class="item_4">
+                        <div class="row">
+                            <div class="col-xs-2 col-md-2"></div>
+                            <div class="col-xs-4 col-md-4">
+                                <div class="verAlign">
+                                    <img src="/images/android/pc.png" class="pc_img" />
+                                </div>
+                            </div>
+                            <div class="col-xs-4 col-md-4">
+                                <div class="verAlign">
+                                    <ul style="margin: auto auto">
+                                        <li class="tit">超强的分析能力</li>
+                                        <li class="itro">
+                                            <div >
+                                                Horn—Android Edition除了能够辅助进行测试，其分析能力也相当强大。例如传统测试只能从软件的输入输出上标识是否软件逻辑存在缺陷，而缺陷的具体产生位置以及相关的代码只能交由开发人员进行处理。星云精准测试可以进行准确的缺陷定位，它可以根据黑盒测试中获取的程序执行频谱以及测试用例状态（通过/失败），自动给出缺陷对应代码的可疑度排名。如果黑盒测试工程师能够做出轻微输入区别，就能产生不同状态的用例，可以达到很高的定位精准度。
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-xs-2 col-md-2"></div>
+                        </div>
+                    </div>
+                </div>
+                <div  class="item_5" style="display: none">
+                    <div class="row">
+                        <div class="col-xs-3 col-md-3"></div>
+                        <div class="col-xs-6 col-md-6">
+                            <ul>
+                                <li>
+                                    <p class="sp3">
+                                        立即注册，开始精准测试之旅
+                                    </p>
+                                </li>
+                                <li style="display: none">
+                                    <a href="/accountType.html" ><input  type="button" class="btn btn_down1" value="免费试用"></a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-xs-3 col-md-3"></div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <% include footer.html %>
+</div>
+
+<script type="text/javascript" src="/javascripts/jquery.js"></script>
+<script type="text/javascript" src="/javascripts/main.js"></script>
+<script src="/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+
+
+<script type="text/javascript">
+
+    $('.topnav > ul> li').each(function(index) {
+        if(index == 2)
+        {
+            $(this).addClass("on");
+        }
+        else
+        {
+            $("this").removeClass("on");
+        }
+    });
+
+</script>
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d3e7c3a19db9726e0657478dc875c9fc";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+</body>
+</html>

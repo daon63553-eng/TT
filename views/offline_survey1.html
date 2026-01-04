@@ -1,0 +1,438 @@
+<% include header.html %>
+<link href="/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+<!--<link href="/plugins/bootstrap/css/awesome-bootstrap-checkbox.css" rel="stylesheet" type="text/css"/>-->
+<!--<link href="/plugins/bootstrap/css/font-awesome.css" rel="stylesheet" type="text/css"/>-->
+<link rel="stylesheet" type="text/css" href="/stylesheets/jquery.datetimepicker.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/style.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/header.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/enterprise.css" />
+</head>
+
+<body>
+<form class="off_form ttform form-inline" id="submitNeed" method="post">
+    <input type="text" name="submitType" id="submitType" value="<%=Type%>" style="display: none;">
+    <div style="font-size: 20px; padding:40px 0px; text-align: center;">离线企业版需求调研单</div>
+    <div class="form-info">
+        <div class="titleInfo">公司名称：</div>
+        <div class="editInfo">
+            <input type="text" name="edit1" id="edit1" ><span class="tip">*(必填)</span>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div class="form-info">
+        <div class="titleInfo">使用部门：</div>
+        <div class="editInfo">
+            <input type="text" name="edit2" id="edit2" ><span class="tip">*(必填)</span>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div class="form-info">
+        <div class="titleInfo">预约试用时间：</div>
+        <div class="editInfo">
+            <input type="text" name="edit3" id="edit3" ><span class="tip">*(必填)</span>
+            <errorp></errorp>
+        </div>
+    </div>
+
+    <div class="iteminfo">
+        <div class="titleInfo">1、所需要测试的系统的代码语言？</div>
+        <div>
+            <!--<div class="checkbox-inline">-->
+                <!--<input id="1ck1"  type="checkbox" name="ck1">-->
+                <!--<label for="1ck1" class="fontlabel">JAVA</label>-->
+            <!--</div>-->
+            <div class="checkbox-inline ck">
+                <label class="fontlabel"> <input type="checkbox" name="ck1" value="JAVA">JAVA</label>
+            </div>
+
+            <div class="checkbox-inline ck">
+                <label class="fontlabel"> <input type="checkbox" name="ck1" value="C/C++">C/C++</label>
+            </div>
+
+            <div class="checkbox-inline ck">
+                <label class="fontlabel"> <input type="checkbox" name="ck1" value="其他">其他</label>
+            </div>
+            <div>
+                <textarea rows="2" cols="100" name="edit4" id="edit4" placeholder="选择其他可填写"></textarea>
+            </div>
+            <div>
+                <textarea rows="2" cols="100" name="question1" id="question1" style="display: none"></textarea>
+            </div>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div class="iteminfo">
+        <div class="titleInfo">2、所需要测试的系统的类型？被测应用运行的系统平台？</div>
+        <label>系统类型：</label><br>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck2" value="网站">网站</label>
+        </div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck2" value="手机app">手机app</label>
+        </div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck2" value="后台应用">后台应用</label>
+        </div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck2" value="桌面应用">桌面应用</label>
+        </div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck2" value="嵌入式应用">嵌入式应用</label>
+        </div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck2" value="其他">其他</label>
+        </div>
+        <div>
+            <textarea rows="2" cols="100" name="edit5" id="edit5" placeholder="选择其他可填写"></textarea>
+            <errorp></errorp>
+        </div>
+        <div>
+            <textarea rows="2" cols="100" name="question2" id="question2" style="display: none"></textarea>
+        </div>
+        <label>系统平台：</label><br>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck3" value="linux x86/x64">linux x86/x64</label>
+        </div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck3" value="linux(arm，mips等）">linux(arm，mips等）</label>
+        </div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck3" value="windows">windows</label>
+        </div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck3" value="其他">其他 </label>
+        </div>
+        <div>
+            <textarea rows="2" cols="100" name="edit6" id="edit6" placeholder="选择其他可填写"></textarea>
+            <errorp></errorp>
+        </div>
+        <div>
+            <textarea rows="2" cols="100" name="question3" id="question3" style="display: none"></textarea>
+        </div>
+    </div>
+    <div class="iteminfo">
+        <div class="titleInfo">3、是否有单元测试环节？贵司对白盒、灰盒测试技术的了解有多少？</div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck4" value="完全以黑盒测试为主">完全以黑盒测试为主</label>
+        </div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck4" value="有做单元测试">有做单元测试</label>
+        </div>
+        <div>
+            <textarea rows="2" cols="100" name="question4" id="question4" style="display: none"></textarea>
+        </div>
+        <label>对黑盒白盒技术的了解：</label>
+        <div>
+            <textarea rows="2" cols="100" name="edit7" id="edit7"></textarea>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div class="iteminfo">
+        <div class="titleInfo">4、被测试软件的代码规模情况?</div>
+        <div class="radio-inline ck">
+            <label class="fontlabel"> <input type="radio" name="ck5" value="20万行以下">20万行以下</label>
+        </div>
+        <div class="radio-inline ck">
+            <label class="fontlabel"> <input type="radio" name="ck5" value="50万行以下">50万行以下</label>
+        </div>
+        <div class="radio-inline ck">
+            <label class="fontlabel"> <input type="radio" name="ck5" value="100万行以下">100万行以下</label>
+        </div><br>
+        <div class="radio-inline ck">
+            <label class="fontlabel"> <input type="radio" name="ck5" value="500万行以下">500万行以下</label>
+        </div>
+        <div class="radio-inline ck">
+            <label class="fontlabel"> <input type="radio" name="ck5" value="1000万行以下">1000万行以下</label>
+        </div>
+        <div class="radio-inline ck">
+            <label class="fontlabel"> <input type="radio" name="ck5" value="1000万行以上 ">1000万行以上 </label>
+        </div>
+        <div>
+            <textarea rows="2" cols="100" name="question5" id="question5" style="display: none"></textarea>
+        </div>
+    </div>
+    <div class="iteminfo">
+        <div class="titleInfo">5、如何对测试人员的测试状况进行追溯？</div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck6" value="没有追溯">没有追溯</label>
+        </div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck6" value="表格进行追溯">表格进行追溯</label>
+        </div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck6" value="管理工具进行追溯">管理工具进行追溯</label>
+        </div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck6" value="其它追溯方法">其它追溯方法</label>
+        </div>
+        <div>
+            <textarea rows="2" cols="100" name="edit8" id="edit8" placeholder="选择其他可填写"></textarea>
+            <errorp></errorp>
+        </div>
+        <div>
+            <textarea rows="2" cols="100" name="question6" id="question6" style="display: none"></textarea>
+        </div>
+    </div>
+    <div class="iteminfo">
+        <div class="titleInfo">6、软件版本发布后，如何进行回归测试？</div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck7" value="人工全回归">人工全回归</label>
+        </div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck7" value="人工分析后部分回归">人工分析后部分回归</label>
+        </div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck7" value="自动化脚本回归">自动化脚本回归</label>
+        </div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck7" value="其它回归方法">其它回归方法</label>
+        </div>
+        <div>
+            <textarea rows="2" cols="100" name="edit9" id="edit9" placeholder="选择其他可填写"></textarea>
+            <errorp></errorp>
+        </div>
+        <div>
+            <textarea rows="2" cols="100" name="question7" id="question7" style="display: none"></textarea>
+        </div>
+    </div>
+    <div class="iteminfo">
+        <div class="titleInfo">7、回归测试遇到的最大困难是什么？</div>
+        <div>
+            <textarea rows="2" cols="100" name="edit10" id="edit10"></textarea>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div class="iteminfo">
+        <div class="titleInfo">8、贵司被测系统主要是公司内部使用还是作为产品销售？</div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck8" value="内部使用">内部使用</label>
+        </div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck8" value="产品销售">产品销售</label>
+        </div>
+        <div>
+            <textarea rows="2" cols="100" name="question8" id="question8" style="display: none"></textarea>
+        </div>
+    </div>
+    <div class="iteminfo">
+        <div class="titleInfo">9、贵司的测试团队的架构情况？</div>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck9" value="以项目形式为主，开发和测试一体">以项目形式为主，开发和测试一体</label>
+        </div><br>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck9" value="开发与测试分开,以开发变更为主导进行测试">开发与测试分开,以开发变更为主导进行测试</label>
+        </div><br>
+        <div class="checkbox-inline ck">
+            <label class="fontlabel"> <input type="checkbox" name="ck9" value="以测试团队为主,根据需求进行测试与开发协同">以测试团队为主,根据需求进行测试与开发协同</label>
+        </div><br>
+        <div>
+            <textarea rows="2" cols="100" name="question9" id="question9" style="display: none"></textarea>
+        </div>
+    </div>
+    <div class="iteminfo">
+        <div class="titleInfo">10、目前已经应用的测试工具和测试管理工具是什么？</div>
+        <div>
+            <textarea rows="2" cols="100" name="edit11" id="edit11"></textarea>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div class="iteminfo">
+        <div class="titleInfo">11、贵司测试团队目前测试过程中主要的痛点和问题？</div>
+        <div>
+            <textarea rows="2" cols="100" name="edit12" id="edit12"></textarea>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div class="iteminfo">
+        <div class="titleInfo">12、贵司测试团队的人员规模?</div>
+        <div class="radio-inline ck">
+            <label class="fontlabel"> <input type="radio" name="ck10" value="1-10">1-10</label>
+        </div>
+        <div class="radio-inline ck">
+            <label class="fontlabel"> <input type="radio" name="ck10" value="11-20">11-20</label>
+        </div>
+        <div class="radio-inline ck">
+            <label class="fontlabel"> <input type="radio" name="ck10" value="21-50">21-50</label>
+        </div>
+        <div class="radio-inline ck">
+            <label class="fontlabel"> <input type="radio" name="ck10" value="50-100">50-100</label>
+        </div>
+        <div class="radio-inline ck">
+            <label class="fontlabel"> <input type="radio" name="ck10" value="101-200">101-200</label>
+        </div>
+        <div class="radio-inline ck">
+            <label class="fontlabel"> <input type="radio" name="ck10" value="201以上">201以上</label>
+        </div>
+        <div>
+            <textarea rows="2" cols="100" name="question10" id="question10" style="display: none"></textarea>
+        </div>
+    </div>
+    <div class="iteminfo">
+        <div class="titleInfo">13、贵司对星云精准测试的哪些功能感兴趣？请勾选。<br>（更多详细的功能介绍等内容，欢迎您进入星云官网：<a href="http://www.teststars.cc">www.teststars.cc</a> 进行查阅。）</div>
+        <div style="width: 80%;">
+            <table class="table table-hover table-bordered">
+                <thead >
+                <tr style="background-color: #cccccc">
+                    <th style="text-align: center">功能</th>
+                    <th style="text-align: center">功能说明</th>
+                    <th style="text-align: center;width: 60px">有兴趣请勾选</th>
+                </tr>
+                </thead>
+               <tbody>
+               <tr>
+                   <td>测试覆盖率以及版本覆盖率合并</td>
+                   <td>
+                       <ul>
+                           <li>通过黑盒的方式获取运行的代码覆盖率，包括语句块、条件、分支、MCDC等</li>
+                           <li>对N个版本的覆盖率进行计算，以选中的版本为基础版本进行覆盖率累加，用于敏捷迭代中观察一段时期整体的测试覆盖率情况</li>
+                       </ul>
+                   </td>
+                   <td><input type="checkbox" name="funcItem" value="测试覆盖率以及版本覆盖率合并"></td>
+               </tr>
+               <tr>
+                   <td>测试用例与代码的双向追溯（测试与开发协同）</td>
+                   <td>
+                       <ul>
+                           <li>双向追溯是指通过运行测试用例，实现测试用例与被测源码间相互追溯。</li>
+                           <li>当功能测试执行完成后，测试人员就可以看到测试用例与代码的追溯视图，这就类似于一个全景调试器一样。</li>
+                           <li>开发人员可以看到该测试用例完整的代码层的运行结果，可以非常快速的分析该测试用例所覆盖的代码与定位缺陷。</li>
+                           <li>通过代码的反向追溯结果，开发人员可以对代码所使用测试用例运行进行全面掌握，代码修改时可以进行一致性修改，避免修改引入新的缺陷</li>
+                       </ul>
+                   </td>
+                   <td><input type="checkbox" name="funcItem" value="测试用例与代码的双向追溯（测试与开发协同）"></td>
+               </tr>
+               <tr>
+                   <td>追踪运行代码的缺陷（测试与开发协同）</td>
+                   <td>
+                       <ul>
+                           <li>采用测试用例、代码、BUG相关联方式，自动记录崩溃发生时刻之前程序执行的详细路径信息，捕获难以重现的缺陷并快速解决：</li>
+                           <li>1）最后50个代码块。</li>
+                           <li>2）最后50个条件。</li>
+                           <li>3）最后50判定执行。</li>
+                           <li>最终达到快速定位到错误的代码、记录测试用例完成情况，免于开发人员进行反复的代码审查，并很好的保全BUG现场与避免难以复现的情况。</li>
+                       </ul>
+                   </td>
+                   <td><input type="checkbox" name="funcItem" value="追踪运行代码的缺陷（测试与开发协同）"></td>
+               </tr>
+               <tr>
+                   <td>静态结构图与覆盖率结合展示</td>
+                   <td>
+                       <ul>
+                           <li>通过函数调用图与覆盖率、控制流程图与覆盖率等静态和动态结合的展示方式，快速的查看到未覆盖的代码以及需要覆盖所经过的路径</li>
+                       </ul>
+                   </td>
+                   <td><input type="checkbox" name="funcItem" value="静态结构图与覆盖率结合展示"></td>
+               </tr>
+               <tr>
+                   <td>智能回归测试用例选取</td>
+                   <td>
+                       <ul>
+                           <li>源码版本关系矩阵的测试用例选取方法的回归技术，在回归测试时，基于智能算法，完全自动筛选计算出每个测试用例受影响的程序，用户可以根据此数据来进行用例回归测试的优先级排序，把高风险的用例测试放到前面，大大减少了回归测试的时间。</li>
+                       </ul>
+                   </td>
+                   <td><input type="checkbox" name="funcItem" value="智能回归测试用例选取"></td>
+               </tr>
+               <tr>
+                   <td>通过测试数据分析对相近类型的测试用例进行分组</td>
+                   <td>
+                       <ul>
+                           <li>通过对测试用例分组可以分析被错误执行的用例，例如不相关的功能点聚类到一起，则说明其测试执行可能存在错误。</li>
+                           <li>从测试用例分组检出中心点的测试用例或周边随机的其它用例，可以快速确定是否存在较多缺陷，快速定位缺陷的分布，并进行重点测试。</li>
+                       </ul>
+                   </td>
+                   <td><input type="checkbox" name="funcItem" value="通过测试数据分析对相近类型的测试用例进行分组"></td>
+               </tr>
+               <tr>
+                   <td>通过缺陷定位可疑代码</td>
+                   <td>
+                       <ul>
+                           <li>根据测试用例的运行情况和测试用例覆盖到的代码块信息，通过一定的计算，可确定每个代码块可能存在缺陷的可疑度，然后针对可疑度较大的函数进行查看，可快速定位缺陷。</li>
+                       </ul>
+                   </td>
+                   <td><input type="checkbox" name="funcItem" value="通过缺陷定位可疑代码"></td>
+               </tr>
+               <tr>
+                   <td>分布式测试方案</td>
+                   <td>
+                       <ul>
+                           <li>通过agent穿透技术，把一条测试用例所涉及到的多个模块之间的测试数据进行统一采集，支持各种主流微服务通信架构，例如httpclient，springcloud以及消息队列等。</li>
+                       </ul>
+                   </td>
+                   <td><input type="checkbox" name="funcItem" value="分布式测试方案"></td>
+               </tr>
+               <tr>
+                   <td>自动化测试用例评审方案</td>
+                   <td>
+                       <ul>
+                           <li>通过与自动化进行集成，采集自动化运行后的总覆盖率，通过该覆盖率计算出测试用例之间的冗余关系，主要用于自动化测试用例的评审。</li>
+                       </ul>
+                   </td>
+                   <td><input type="checkbox" name="funcItem" value="自动化测试用例评审方案"></td>
+               </tr>
+               <tr>
+                   <td>精准测试项目进度管理</td>
+                   <td>
+                       <ul>
+                           <li>通过采集每天的测试用例的信息，计算出每日测试进度的增长情况，从而把握测试的进度。</li>
+                       </ul>
+                   </td>
+                   <td><input type="checkbox" name="funcItem" value="精准测试项目进度管理"></td>
+               </tr>
+               <tr>
+                   <td>精准测试人员分析</td>
+                   <td>
+                       <ul>
+                           <li>通过测试用例的运行情况，查看该人员每天的测试用例执行情况，并计算出该人员对项目的贡献度</li>
+                       </ul>
+                   </td>
+                   <td><input type="checkbox" name="funcItem" value="精准测试人员分析"></td>
+               </tr>
+               <tr>
+                   <td>覆盖率漏洞分析</td>
+                   <td>
+                       <ul>
+                           <li>通过复杂度与覆盖率、调用关系与覆盖率等分析，帮助测试人员在有限的时间内，优先需要补充的高风险的项目模块</li>
+                       </ul>
+                   </td>
+                   <td><input type="checkbox" name="funcItem" value="覆盖率漏洞分析"></td>
+               </tr>
+               <tr>
+                   <td>测试等价类判断</td>
+                   <td>
+                       <ul>
+                           <li>通过星云测试采集器所展示的波形、最终的采集结果数量值、采集到的函数，来判定N次相同操作是否为等价。用于传统测试只能靠结果来判定是否等价的情况。</li>
+                       </ul>
+                   </td>
+                   <td><input type="checkbox" name="funcItem" value="测试等价类判断"></td>
+               </tr>
+               </tbody>
+
+            </table>
+        </div>
+        <div>
+            <textarea rows="2" cols="100" name="question11" id="question11" style="display: none"></textarea>
+        </div>
+    </div>
+    <div class="modal-footer ttbox_btn">
+        <span style="float: left;font-size: 12px;color: #E23838;" id="submit_err2"></span>
+        <div class="btnbox"><input type="submit" class="btn" value="提交" /></div>
+    </div>
+    </div>
+</form>
+
+<script type="text/javascript" src="/plugins/jquery-1.10.2.min.js"></script>
+<script src="/plugins/jquery.form.js" type="text/javascript"></script>
+<script src="/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+<script src="/plugins/jquery.datetimepicker.js" type="text/javascript"></script>
+<script type="text/javascript" src="/javascripts/offline_submitNeed1.js"></script>
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d3e7c3a19db9726e0657478dc875c9fc";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+</body>
+</html>

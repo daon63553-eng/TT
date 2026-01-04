@@ -1,0 +1,292 @@
+
+<% include header.html %>
+
+<link href="/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+
+<link rel="stylesheet" type="text/css" href="stylesheets/style.css" />
+<link rel="stylesheet" type="text/css" href="stylesheets/header.css" />
+<link rel="stylesheet" type="text/css" href="stylesheets/test_online.css" />
+<link rel="stylesheet" type="text/css" href="stylesheets/pop_up.css" />
+<link rel="stylesheet" type="text/css" href="stylesheets/simplePagination.css" />
+<link href="/stylesheets/expandable.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<body>
+
+<div id="wrap">
+
+  <div id="header">
+    <% include topbox.html %>
+    <div class="mban" style="background:url(images/mban/test.jpg) center top no-repeat;">
+      <div class="mban_m"><b>在线版测试云平台</b><br><span>Test online</span></div>
+    </div>
+  </div>
+  
+  <div id="mainer">
+          <div class="top_note">
+            <div class="top_note_m">亲爱的用户，星云测试采用账户绑定模式，即一个账户绑定一个平台的测试工程。比如，您同时需要测试Android、J2ee、iOS、OSX、Linux等不同的应用系统，您就需要申请五个账户做好帐户备注，也更加方便您的使用和管理。</div>
+          </div>
+        <div class="test_main1">
+          <div class="mainbox">
+          <div class="test_tit">申请流程</div>
+          <div class="test_info">申请完成之后请等待账号开通，账号开通后即可进行客户端以及配置文档下载<br>星云测试每一步都有相应的操作文档，请逐一下载并进行配置。</div>
+
+            <% if(isFree=='false'){ %>
+            <div class="test_nav">
+              <ul>
+                <li><a href="/goaccount-onlinetest"><i class="t1"></i>申请测试</a></li>
+                <li><a><i class="t2"></i>下载客户端</a></li>
+                <li><a><i class="t3"></i>编译</a></li>
+                <li><a><i class="t4"></i>手工测试</a></li>
+                <li><a><i class="t5"></i>测试信息分析</a></li>
+                <div class="clear"></div>
+              </ul>
+            </div>
+            <div class="test_main2">
+              <div class="mainbox">
+                <div class="test_tit">应用平台</div>
+                <div class="test_platform">
+                  <ul>
+                    <!--<li><p class="img"><img src="images/test/b1.png" /></p><p class="t">Android</p><a data-toggle="modal" data-target="#android-Modal" class="btn">免费申请</a></li>-->
+                    <!--<li><p class="img"><img src="images/test/b2.png" /></p><p class="t">J2EE</p><a data-toggle="modal" data-target="#j2ee-Modal" class="btn">免费申请</a></li>-->
+                    <!--<li><p class="img"><img src="images/test/b3.png" /></p><p class="t">IOS/OSX</p><a data-toggle="modal" data-target="#ios-Modal" class="btn">免费申请</a></li>-->
+                    <!--<li><p class="img"><img src="images/test/b4.png" /></p><p class="t">LINUX/UNIX</p><a data-toggle="modal" data-target="#linux-Modal" class="btn">免费申请</a></li>-->
+                      <% if(Username == "" || Username == "undefined"){%>
+                        <li><p class="img"><img src="images/test/b1.png" /></p><p class="t">Android</p><a href="/login.html?type=onlineTest" class="btn">免费申请</a></li>
+                      <% } else{%>
+                        <% if(UserType == "2") {%>
+                          <li class="toolTip_onlineTest"><p class="img"><img src="images/test/b1.png" /></p><p class="t">Android</p><div class="btn">免费申请</div></li>
+                        <% }else{ %>
+                          <li><p class="img"><img src="images/test/b1.png" /></p><p class="t">Android</p><a data-toggle="modal" data-target="#android-Modal" class="btn">免费申请</a></li>
+                        <% } %>
+                      <% } %>
+
+                    <% if(Username == "" || Username == "undefined"){%>
+                    <li><p class="img"><img src="images/test/b2.png" /></p><p class="t">J2EE</p><a href="/login.html?type=onlineTest" class="btn">免费申请</a></li>
+                    <% } else{%>
+                    <% if(UserType == "2") {%>
+                    <li class="toolTip_onlineTest"><p class="img"><img src="images/test/b2.png" /></p><p class="t">J2EE</p><div class="btn">免费申请</div></li>
+                    <% }else{ %>
+                    <li><p class="img"><img src="images/test/b2.png" /></p><p class="t">J2EE</p><a data-toggle="modal" data-target="#j2ee-Modal" class="btn">免费申请</a></li>
+                    <% } %>
+                    <% } %>
+
+
+                    <% if(Username == "" || Username == "undefined"){%>
+                    <li><p class="img"><img src="images/test/b3.png" /></p><p class="t">IOS/OSX</p><a href="/login.html?type=onlineTest" class="btn">免费申请</a></li>
+                    <% } else{%>
+                    <% if(UserType == "2") {%>
+                    <li class="toolTip_onlineTest"><p class="img"><img src="images/test/b3.png" /></p><p class="t">IOS/OSX</p><div class="btn">免费申请</div></li>
+                    <% }else{ %>
+                    <li><p class="img"><img src="images/test/b3.png" /></p><p class="t">IOS/OSX</p><a data-toggle="modal" data-target="#ios-Modal" class="btn">免费申请</a></li>
+                    <% } %>
+                    <% } %>
+
+                    <% if(Username == "" || Username == "undefined"){%>
+                    <li><p class="img"><img src="images/test/b4.png" /></p><p class="t">LINUX/UNIX</p><a href="/login.html?type=onlineTest" class="btn">免费申请</a></li>
+                    <% } else{%>
+                    <% if(UserType == "2") {%>
+                    <li class="toolTip_onlineTest"><p class="img"><img src="images/test/b4.png" /></p><p class="t">LINUX/UNIX</p><div class="btn">免费申请</div></li>
+                    <% }else{ %>
+                    <li><p class="img"><img src="images/test/b4.png" /></p><p class="t">LINUX/UNIX</p><a data-toggle="modal" data-target="#linux-Modal" class="btn">免费申请</a></li>
+                    <% } %>
+                    <% } %>
+
+
+                    <div class="clear"></div>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <% }else if(isFree=='true'){ %>
+            <% if(state=='0010'){ %>
+            <div class="test_nav">
+              <ul>
+                <li><a href="/goaccount-onlinetest"><i class="t1"></i>申请测试</a></li>
+                <li><a href="/goaccount-onlinetest-step1"><i class="t2"></i>下载客户端</a></li>
+                <li><a href="/goaccount-onlinetest-step2"><i class="t3"></i>编译</a></li>
+                <li><a href="/goaccount-onlinetest-step3"><i class="t4"></i>手工测试</a></li>
+                <li><a href="/goaccount-onlinetest-step4"><i class="t5"></i>测试信息分析</a></li>
+                <div class="clear"></div>
+              </ul>
+            </div>
+            <% } else { %>
+            <div class="test_nav">
+              <ul>
+                <li><a href="/goaccount-onlinetest"><i class="t1"></i>申请测试</a></li>
+                <li><a><i class="t2"></i>下载客户端</a></li>
+                <li><a><i class="t3"></i>编译</a></li>
+                <li><a><i class="t4"></i>手工测试</a></li>
+                <li><a><i class="t5"></i>测试信息分析</a></li>
+                <div class="clear"></div>
+              </ul>
+            </div>
+            <% } %>
+            <% if(type=='1'){ %>
+            <div class="test_main2">
+              <div class="mainbox">
+                <div class="test_tit">应用平台</div>
+                <div class="test_platform">
+                  <ul>
+                    <% if(state=='0002'){ %>
+                    <li><p class="img"><img src="images/test/b1.png" /></p><p class="t">Android</p><a data-toggle="modal" data-target="#android-Modal" class="btn">免费申请</a></li>
+                    <% } else { %>
+                    <li><p class="img"><img src="images/test/b1.png" /></p><p class="t">Android</p> <div class="btn">免费申请</div></li>
+                    <% } %>
+                    <li class="toolTip"><p class="img"><img src="images/test/b2.png" /></p><p class="t">J2EE</p><div class="btn">免费申请</div></li>
+                    <li class="toolTip"><p class="img"><img src="images/test/b3.png" /></p><p class="t">IOS/OSX</p><div class="btn">免费申请</div></li>
+                    <li class="toolTip"><p class="img"><img src="images/test/b4.png" /></p><p class="t">LINUX/UNIX</p><div class="btn">免费申请</div></li>
+                    <div class="clear"></div>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <% }else if(type=='2'){ %>
+            <div class="test_main2">
+              <div class="mainbox">
+                <div class="test_tit">应用平台</div>
+                <div class="test_platform">
+                  <ul>
+                    <li class="toolTip"><p class="img"><img src="images/test/b1.png" /></p><p class="t">Android</p><div class="btn">免费申请</div></li>
+                    <% if(state=='0002'){ %>
+                    <li><p class="img"><img src="images/test/b2.png" /></p><p class="t">J2EE</p><a data-toggle="modal" data-target="#j2ee-Modal" class="btn">免费申请</a></li>
+                    <% } else { %>
+                    <li><p class="img"><img src="images/test/b2.png" /></p><p class="t">J2EE</p> <div class="btn">免费申请</div></li>
+                    <% } %>
+                    <li class="toolTip"><p class="img"><img src="images/test/b3.png" /></p><p class="t">IOS/OSX</p><div class="btn">免费申请</div></li>
+                    <li class="toolTip"><p class="img"><img src="images/test/b4.png" /></p><p class="t">LINUX/UNIX</p><div class="btn">免费申请</div></li>
+                    <div class="clear"></div>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <% }else if(type=='3'){ %>
+            <div class="test_main2">
+              <div class="mainbox">
+                <div class="test_tit">应用平台</div>
+                <div class="test_platform">
+                  <ul>
+                    <li class="toolTip"><p class="img"><img src="images/test/b1.png" /></p><p class="t">Android</p><div class="btn">免费申请</div></li>
+                    <li class="toolTip"><p class="img"><img src="images/test/b2.png" /></p><p class="t">J2EE</p><div class="btn">免费申请</div></li>
+                    <% if(state=='0002'){ %>
+                    <li><p class="img"><img src="images/test/b3.png" /></p><p class="t">IOS/OSX</p><a data-toggle="modal" data-target="#ios-Modal" class="btn">免费申请</a></li>
+                    <% } else { %>
+                    <li><p class="img"><img src="images/test/b3.png" /></p><p class="t">IOS/OSX</p> <div class="btn">免费申请</div></li>
+                    <% } %>
+                    <li class="toolTip"><p class="img"><img src="images/test/b4.png" /></p><p class="t">LINUX/UNIX</p><div class="btn">免费申请</div></li>
+                    <div class="clear"></div>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <% }else if(type=='4'){ %>
+
+            <div class="test_main2">
+              <div class="mainbox">
+                <div class="test_tit">应用平台</div>
+                <div class="test_platform">
+                  <ul>
+                    <li class="toolTip"><p class="img"><img src="images/test/b1.png" /></p><p class="t">Android</p><div class="btn">免费申请</div></li>
+                    <li class="toolTip"><p class="img"><img src="images/test/b2.png" /></p><p class="t">J2EE</p><div class="btn">免费申请</div></li>
+                    <li class="toolTip"><p class="img"><img src="images/test/b3.png" /></p><p class="t">IOS/OSX</p><div class="btn">免费申请</div></li>
+                    <% if(state=='0002'){ %>
+                    <li><p class="img"><img src="images/test/b4.png" /></p><p class="t">LINUX/UNIX</p><a data-toggle="modal" data-target="#linux-Modal" class="btn">免费申请</a></li>
+                    <% } else { %>
+                    <li><p class="img"><img src="images/test/b4.png" /></p><p class="t">LINUX/UNIX</p> <div class="btn">免费申请</div></li>
+                    <% } %>
+                    <div class="clear"></div>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <% } %>
+            <% } %>
+
+    <div class="test_main3">
+    <div class="mainbox">
+      <% if(locals.user){ %>
+      <div class="test_tit">账号信息</div>
+      <div id="container-change" class="container test_table">
+        <table id="xtableList" class="table table-hover table-expandable">
+          <thead>
+          <tr>
+            <th>购买的时间</th>
+            <th>购买的云测类型</th>
+            <th>订单描述</th>
+            <th>价格</th>
+            <th>license数量</th>
+            <th>时间</th>
+          </tr>
+          </thead>
+        </table>
+        <ul class="clearfix">
+          <li id="function-business"></li>
+        </ul>
+        <div id="paglist" class="pull-right"></div>
+      </div>
+    </div>
+      <%}%>
+
+    </div>
+  </div>
+        </div>
+  </div>
+
+  <% include footer.html %>
+  <% include right-href.html %>
+
+  <% include free_android.html %>
+  <% include free_j2ee.html %>
+  <% include free_ios.html %>
+  <% include free_linux.html %>
+
+</div>
+<script type="text/javascript" src="javascripts/jquery.js"></script>
+<script src="/plugins/jquery.form.js" type="text/javascript"></script>
+<script src="/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+<script type="text/javascript" src="javascripts/main.js"></script>
+<script type="text/javascript" src="/javascripts/simplePagination.js"></script>
+<script type="text/javascript" src="/javascripts/select-onlinetest-list-free.js"></script>
+<script type="text/javascript" src="javascripts/edit.js"></script>
+
+<!--浮动提醒-->
+<script src="/javascripts/ZOAtooltip.js"></script>
+<script src="/javascripts/tooltip.js"></script>
+
+<script type="text/javascript">
+  $('.topnav li').each(function(index) {
+    if(index == 1)
+    {
+      $(this).addClass("on");
+    }
+    else
+    {
+      $("this").removeClass("on");
+    }
+  });
+
+  $('.test_nav li').each(function(index) {
+    if(index == 0)
+    {
+      $(this).addClass("on");
+    }
+    else
+    {
+      $("this").removeClass("on");
+    }
+  });
+</script>
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d3e7c3a19db9726e0657478dc875c9fc";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+
+<% include header.html %>
+<link rel="stylesheet" type="text/css" href="stylesheets/style.css" />
+<link rel="stylesheet" type="text/css" href="stylesheets/header.css" />
+<link rel="stylesheet" type="text/css" href="stylesheets/login.css" />
+</head>
+
+<body>
+
+<div id="wrap">
+    <div id="header">
+        <% include topbox.html %>
+        <div class="mban" style="background:url(images/mban/user.jpg) center top no-repeat;">
+            <div class="mban_m"><b>个人中心</b><br><span>Personal Center</span></div>
+        </div>
+    </div>
+
+    <div id="mainer">
+        <div class="mainbox">
+            <div class="mform">
+                <form id="node1" class="edit-content" method="post">
+                    <div class="item">
+                        <div class="t">个人联系电话：</div>
+                        <div class="m" class="editInfo">
+                            <input type="text" name="persontel" class="input" id="persontel" placeholder="<%= PersonTel %>" value="<%= PersonTel %>" maxlength="11">
+                            <errorp></errorp>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="t">职位：</div>
+                        <div class="m" class="editInfo">
+                            <input type="text" name="office" class="input" id="office" placeholder="<%= Office %>" value="<%= Office %>" maxlength="20">
+                            <errorp></errorp>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="t">公司名称：</div>
+                        <div class="m" class="editInfo">
+                            <input type="text" name="companyName"class="input" id="companyName" placeholder="<%= CompanyName %>" value="<%= CompanyName %>"  maxlength="30">
+                            <errorp></errorp>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="t">公司网址：</div>
+                        <div class="m" class="editInfo">
+                            <input type="text" name="company-web" class="input" id="company-web" placeholder="<%= Website %>" value="<%= Website %>" maxlength="50">
+                            <errorp></errorp>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="t">公司地址：</div>
+                        <div class="m" class="editInfo">
+                            <input type="text" name="company-address" class="input" id="company-address" placeholder="<%= Address %>" value="<%= Address %>" maxlength="50">
+                            <errorp></errorp>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="t">公司电话：</div>
+                        <div class="m" class="editInfo">
+                            <input type="text" name="company-tel" class="input" id="company-tel" placeholder="<%= CompanyTel %>" value="<%= CompanyTel %>" maxlength="11">
+                            <errorp></errorp>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="t">设备编号：</div>
+                        <div class="m" class="editInfo">
+                            <input type="text" name="code-key" class="input" id="code-key" placeholder="<%= CodeKey %>" value="<%= CodeKey %>">
+                            <errorp></errorp>
+                        </div>
+                    </div>
+                    <div class="btnbox"><input id="updateUserInfo" type="submit" class="btn" value="申请" /></div>
+                </form>
+            </div>
+
+
+        </div>
+
+    </div>
+
+    <% include footer.html %>
+    <% include right-href.html %>
+
+</div>
+
+<script type="text/javascript" src="javascripts/jquery.js"></script>
+<script type="text/javascript" src="javascripts/main.js"></script>
+<script src="javascripts/edit.js"></script>
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d3e7c3a19db9726e0657478dc875c9fc";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+</body>
+</html>

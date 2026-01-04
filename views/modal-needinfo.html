@@ -1,0 +1,72 @@
+<!-- 模态框（Modal） -->
+<div class="modal fade" id="Modal_needinfo" tabindex="-1" role="dialog"
+     aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog" style="width:900px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="myModalLabel" style="  font-size: 14px;line-height: 29px;font-weight: bold;">
+                    用户信息
+                </h4>
+            </div>
+            <div style="border-bottom: 1px solid #E5E5E5;">
+                <div id="userInfo" style="margin-left: 19px;color: #AC40AD;" >
+                    <h5><span>用户ID：</span><span id="userId"></span></h5>
+                    <h5><span>注册的邮箱：</span><span id="email"></span></h5>
+                    <h5><span>用户名：</span><span id="username"></span></h5>
+                    <h5><span>个人联系电话：</span><span id="telephone"></span></h5>
+                    <h5><span>公司：</span><span id="company"></span></h5>
+                    <h5><span>职位：</span><span id="Office"></span></h5>
+                    <h5>详情:</h5>
+                    <div id="detial" style="margin-left: 19px;color: #000;"></div>
+                    <div id="checkState" style="display: none;"></div>
+                </div>
+            </div>
+            <div class="modal-header">
+                <h4 class="modal-title" style="  font-size: 14px;line-height: 29px;font-weight: bold;">
+                    技术部处理
+                </h4>
+            </div>
+            <form id="MailFormTech"  method="post">
+                <div class="modal-body">
+                    <h5 style="display:none"><span>用户邮箱：</span><input type="text" id="no_email" name="no_email" style="width:200px"></span></h5>
+                    <h5 style="display:none"><span>序号ID：</span><input type="text" id="no_Id" name="no_Id" style="width:200px"></span></h5>
+                    <h5 style="display:none"><span>用户ID：</span><input type="text" id="uid" name="uid" style="width:200px"></span></h5>
+                    <h5 style="display:none"><span>申请类型：</span><input type="text" id="subType" name="subType" style="width:200px"></span></h5>
+                    <textarea id="text_tech" rows="5" cols="100" name="text_tech"></textarea>
+                    <h5><span id="fileTechError" style="color:#ac2925;"></span></h5>
+                </div>
+                <div class="modal-footer" style="margin-top: -30px;border-top: 1px solid #fff;">
+                    <span style="  float: left;font-size: 12px;color: #E23838;" id="submitTech_err"></span>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">跳过</button>
+                    <button class="btn btn-primary"  type="submit" id="updateTechInfo" style="font-size: 14px !important;padding: 7px 14px !important;  margin-top: 0px !important;">
+                        处理
+                    </button>
+                </div>
+            </form>
+            <div class="modal-header">
+                <h4 class="modal-title" style="  font-size: 14px;line-height: 29px;font-weight: bold;">
+                    市场部处理
+                </h4>
+            </div>
+            <form id="MailFormMarket"  method="post">
+                <div class="modal-body">
+                    <h5 style="display:none"><span>用户邮箱：</span><input type="text" id="no1_email" name="no1_email" style="width:200px"></span></h5>
+                    <h5 style="display:none"><span>序号ID：</span><input type="text" id="no1_Id" name="no1_Id" style="width:200px"></span></h5>
+                    <h5 style="display:none"><span>用户ID：</span><input type="text" id="uid1" name="uid1" style="width:200px"></span></h5>
+                    <h5 style="display:none"><span>申请类型：</span><input type="text" id="subType1" name="subType" style="width:200px"></span></h5>
+                    <textarea id="text_Market" rows="5" cols="100" name="text_Market"></textarea>
+                    <h5><span id="fileMarketError" style="color:#ac2925;"></span></h5>
+                </div>
+                <div class="modal-footer" style="margin-top: -30px;border-top: 1px solid #fff;">
+                    <span style="  float: left;font-size: 12px;color: #E23838;" id="submitMarket_err"></span>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">跳过
+                    </button>
+                    <button class="btn btn-primary"  type="submit" id="updateMarketInfo" style="font-size: 14px !important;padding: 7px 14px !important;  margin-top: 0px !important;">
+                        处理
+                    </button>
+
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal -->
+</div>

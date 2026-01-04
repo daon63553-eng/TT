@@ -1,0 +1,107 @@
+<% include header.html %>
+<link href="/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+<link rel="stylesheet" type="text/css" href="stylesheets/style.css" />
+<link rel="stylesheet" type="text/css" href="stylesheets/header.css" />
+<link rel="stylesheet" type="text/css" href="stylesheets/cooperation.css" />
+</head>
+
+<body>
+<div id="wrap">
+    <div id="header">
+        <% include topbox.html %>
+    </div>
+    <div  id="mainer">
+        <div class="col-lg-12" id="banner"></div>
+        <div  style=" width: 90%;position: relative;top: -350px;margin: auto;height: 880px;z-index: 9" >
+            <div style="width: 100%;height: 880px;border: 2px solid whitesmoke;">
+                <div  style="height: 830px;width: 95%;color: black;background-color:  white;z-index: 9;margin: 45px 45px auto 45px">
+                    <div class="content">
+                        <p class="title">致商务合作伙伴</p>
+                        <div style="width: 50px;height: 5px;background-color: black;margin: auto;margin-bottom: 60px;"></div>
+                        <div class="info">
+                            星云精准测试是近年来软件测试业务升级转型中领跑的一匹黑马，是国际一流的测试技术。它立足于“系统级”测试，建立了业务功能与代码之间的映射与追溯关系。星云精准测试在数据追溯、覆盖率可视化、智能回归（确保关键代码的测试 覆盖）、智能缺陷定位、分布式数据穿透与追踪等方面的重大创新，大幅优异于国外高端白盒测试工具产品，同时拥有国家发明专利保护。<br><br>
+
+                            星云精准测试用“可量化”和“可视化”的分析与测试手段，快速定位大型信息系统的测试死角，有效发现高复杂程序深 层隐藏的缺陷，提高了信息系统投产质量、降低了投产风险、增强了投产信心，为大型信息系统实施高效管理，提供了强 有力的质量抓手。“星云精准测试VIP大企业离线版云平台”在整体测试功能上的优异特性，成功获得了一批重要大型企 业的高度认可及产品采购。
+                            <br><br>
+                            大家因为“精准测试”的因缘而来，我们作为星云精准测试原厂商，非常愿意与业界同仁们携手把这项优秀的技术推广到更多的用户中去，致力使国内外软件测试质量上一个新台阶。星云测试竭诚邀请您携手合作，共同发展。如果您有购买产品的意向、商务推广及渠道合作意向，请联系：13916614336 商务合作邮箱：luna@threadingtest.com
+                        </div>
+
+                    </div>
+                    <!--<div style="text-align: center;margin: 30px;z-index: 999;">-->
+                        <!--<button onclick="window.open('images/商务合作表.docx')" class="btn btn_down" >-->
+                            <!--<a>立即下载</a>-->
+                        <!--</button>-->
+                    <!--</div>-->
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12" style="background-color: whitesmoke;height: 650px;margin-top: -1000px"></div>
+        <div class="col-lg-12 centers" style="background-image: url(images/picser.jpg);text-align: center;background-size: 100% 100%;color: white;font-family: Adobe;letter-spacing:2px;font-size: 16px">
+            <p style="height: 70px"></p>
+            <p style="font-size: 25px;z-index: 999;" >·我们的价值·</p>
+            旨在建立大型软件系统的测试数据与源代码之间高度的可视化追溯机制，<br>
+            实现精准缺陷预防及定位。它有力的打破了软件开发、测试、维护及管理人员等之间的数据交流屏障，<br>
+            支持超大型应用从开发、迭代、维护全流程的可视化精准测试跟踪和测试分析
+            <p style="height: 110px"></p>
+        </div>
+        <div class="news_list col-lg-12" id="news_lists" style="min-height: 990px;color: black;margin:auto;background-color: whitesmoke;margin-top: -29px;">
+            <p style="text-align: center;padding-top: 60px;font-family:微软雅黑;font-weight: bolder;font-size: 30px">企业动态</p>
+            <p style="font-size: 20px;text-align: center">NTERPRISE DYNAMI</p>
+            <div style="width: 50px;height: 5px;margin: auto;height: 5px;background-color: black;margin-bottom: 40px"></div>
+            <div style="width:85%;padding-bottom:20px;margin:auto;min-width:1000px;">
+                <div class="row">
+                    <% for(var i=(aaa.length-1);i>aaa.length-7;i--){ %>
+                    <div class="col-lg-6 col-sm-12 col-xs-12" onclick="window.open('/newstest/<%=aaa[i].title%>.html')" >
+                        <div class="div-item">
+                            <div style="width: 90%;background-color: black;margin: auto;">
+                                <div  id="ppp" style="float: left; " class="col-md-6 col-sm-6 col-xs-6 col-lg-6">
+                                    <%- aaa[i].news_image %>
+                                </div>
+                                <div class="col-md-6 col-sm-6 col-xs-6 col-lg-6"  style="float: left;margin-top: 20px; " id="textnext">
+                                    <p class="t"><a ><%= aaa[i].title %> </a><span class="time"></span></p>
+
+                                    <%= aaa[i].releaseTime %><br>
+                                    <!--<p class="m"><%= aaa[i].news_summary %></p>-->
+                                    <a class="more" >[查看更多] <i class="icon-angle-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <% } %>
+                </div>
+                <div style="text-align: center;margin:30px;">
+                    <button class="btn btn_down" style="font-size: 25px"><a href="/news.html">浏览更多</a></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <% include footer.html %>
+</div>
+
+</body>
+<script type="text/javascript" src="javascripts/jquery.js"></script>
+<script type="text/javascript" src="javascripts/main.js"></script>
+<script type="text/javascript">
+    $('.topnav >ul >li').each(function(index) {
+        if(index == 8)
+        {
+            $(this).addClass("on");
+        }
+        else
+        {
+            $("this").removeClass("on");
+        }
+    });
+</script>
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d3e7c3a19db9726e0657478dc875c9fc";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+</body>
+</html>

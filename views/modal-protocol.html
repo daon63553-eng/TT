@@ -1,0 +1,57 @@
+<!-- 模态框（Modal） -->
+<div class="modal fade" id="Modal_proinfo" tabindex="-1" role="dialog"
+     aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="myModalLabel" style="  font-size: 14px;line-height: 29px;font-weight: bold;">
+                    用户信息
+                </h4>
+            </div>
+            <div style="border-bottom: 1px solid #E5E5E5;">
+                <div id="userInfo" style="margin-left: 19px;color: #AC40AD;" >
+                    <h5><span>用户ID：</span><span id="userId"></span></h5>
+                    <h5><span>注册的邮箱：</span><span id="email"></span></h5>
+                    <h5><span>用户名：</span><span id="username"></span></h5>
+                    <h5><span>个人联系电话：</span><span id="telephone"></span></h5>
+                    <h5><span>公司：</span><span id="company"></span></h5>
+                    <h5><span>职位：</span><span id="Office"></span></h5>
+                </div>
+            </div>
+            <div class="modal-header">
+                <h4 class="modal-title" style="  font-size: 14px;line-height: 29px;font-weight: bold;">
+                    协议审核
+                </h4>
+            </div>
+
+            <form id="updateproInfo" method="post">
+                <div class="modal-body">
+                    <span>下载查看协议：</span>
+                    <button class="btn btn-primary" id="m_load_protocol" type="button">下载</button>
+                    <h5 style="display:none"><span>用户邮箱：</span><input type="text" id="no_email" name="no_email" style="width:200px"></span></h5>
+                    <h5 style="display:none"><span>用户ID：</span><input type="text" id="uid" name="uid" style="width:200px"></span></h5>
+                    <h5 style="display:none"><span>序号ID：</span><input type="text" id="no_Id" name="no_Id" style="width:200px"></span></h5>
+                    <h5 style="display:none"><span>协议类型：</span><input type="text" id="subType" name="subType" style="width:200px"></span></h5>
+                    <h5>审核是否通过：
+                        <select id="whetherPass" name="whetherPass">
+                            <option value="2" selected="true">是</option>
+                            <option value="1">否</option>
+                        </select>
+                    </h5>
+                    <h5>审核结果回复：</h5>
+                    <textarea rows="10" cols="50" id="replay_pro" name="replay_pro"></textarea>
+                    <h5><span id="fileError" style="color:#ac2925;"></span></h5>
+                </div>
+                <div class="modal-footer" style="margin-top: -30px;border-top: 1px solid #fff;">
+                    <span style="  float: left;font-size: 12px;color: #E23838;" id="submit_err"></span>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">跳过
+                    </button>
+                    <button class="btn btn-primary"  type="submit" id="updateproInfo1" style="font-size: 14px !important;padding: 7px 14px !important;  margin-top: 0px !important;">
+                        处理
+                    </button>
+
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal -->
+</div>

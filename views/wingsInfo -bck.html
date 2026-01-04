@@ -1,0 +1,375 @@
+<% include header.html %>
+<link href="/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+<link rel="stylesheet" type="text/css" href="/stylesheets/style.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/header.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/product.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/wingsInfo.css" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+</head>
+<body>
+
+<div id="wrap">
+
+    <div id="header">
+        <% include topbox.html %>
+        <div style="font-size:14px; line-height:80px;height:80px;padding-top:100px;text-align: center;color: #686B72;">
+        <h4 style="font-size: 30px;">Wings-程序级参数捕获与全自动用例驱动构建、回放系统工具</h4>
+        </div>
+    </div>
+    <div class="clear"></div>
+    <div>
+        <div style="padding-top: 80px;">
+            <div style="background:#012652; font-size:18px; color:#ffffff;" class="row">
+                <div class="col-xs-4 col-sm-3 col-md-3 "></div>
+                <div class="col-xs-6 col-sm-6 col-md-6">
+                    <ul class="nav nav-pills myTab">
+                        <!--<div class="row">-->
+                        <li class="active col-xs-3 col-sm-3 col-md-3" id="li_intro">
+                            <a data-toggle="tab" href="#Intro">Wings介绍</a>
+                        </li>
+                        <li class="col-xs-3 col-sm-3 col-md-3" id="li_operate">
+                            <a data-toggle="tab" href="#operate">操作指南</a>
+                        </li>
+                        <li class="col-xs-3 col-sm-3 col-md-3" id="li_download">
+                            <a data-toggle="tab" href="#download">Wings下载</a>
+                        </li>
+                        <!--</div>-->
+
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3 col-md-3"></div>
+
+            </div>
+
+            <div class="tab-content" style="width: 800px;text-align:left;vertical-align: middle;margin-left: auto;margin-right: auto;outline-width: 800px">
+                <div id="Intro" class="tab-pane fade in active">
+                    <div class="item">
+                        <div class="title">
+                            <img src="images/wings/verline.png"/> <span>Wings简介</span>
+                            <p><img src="images/wings/line.png" width="100%"></p>
+                        </div>
+                        <div class="content">
+                            <ul>
+                                <li>传统的单元测试，在系统集成前进行，那么对于没有完成的下层调用或者由其他程序开发人员实现的代码需要用桩来进行模拟。而程序级测试主要在系统集成完成后，可以针对任何层级的函数做驱动生成，参数捕获以及回放，底层函数类似于做单元测试，对高层函数类似于做接口和系统测试。它可以利用系统测试的数据作为验证的输入。</li>
+                                <li>星云测试提出新一代的商业级的自动化测试：全智能PCP技术，Wings程序级参数捕获与全自动用例驱动构建、回放系统（简称程序级全自动化）。该项技术的应用将使得自动化测试的录制和验证几乎以零人工参与的方式进行。此项技术可以为用户带来三大非常强烈的技术冲浪体验感：</li>
+                                <li>可在短时间内进行大量的用例的生成、回放和验证；</li>
+                                <li>可与历史运行基线数据进行比对；</li>
+                                <li>可广泛应用在回归测试以及向后兼容性测试等场景中。</li>
+                            </ul>
+                        </div>
+
+                        <div class="title">
+                            <img src="images/wings/verline.png"/> <span>产品背景</span>
+                            <p><img src="images/wings/line.png" width="100%"></p>
+                        </div>
+                        <div class="content">
+                            <ul>
+                                <li>测试左移过程中，程序级自动化面临的问题：</li>
+                                <li>国外最先进的同类工具面对较复杂的软件，无法完成用例驱动的自动生成。因为自动编写单元测试用例，需要对程序进行非常深度的解析和理解。</li>
+                                <li>程序级测试用例的编写，耗费开发人员大量工时。比如，因TDD测试驱动开发里面的单元测试无法有效实施，导致所有测试几乎全部依赖于系统级黑盒测试。一般程序级测试用例的开发成本与功能实现代码之间的时间配比，理论上至少为1：1。绝大部分企业因成本的考量，选择放弃单元测试，采用系统级测试方法。</li>
+                                <li>需求变化将导致程序实现发生变化，程序集用例也需要同步变化。和自动化测试面临的问题一样：单元测试可维护性差，投入是长期而持续的，打消企业应用的积极性。</li>
+                                <li>很多单元在未组装成系统的时候切入测试，需要进行大量的mock操作或者桩模拟，这个过程造成了单元测试的不精确性。</li>
+                            </ul>
+                        </div>
+
+                        <div class="title">
+                            <img src="images/wings/verline.png"/> <span>产品价值</span>
+                            <p><img src="images/wings/line.png" width="100%"></p>
+                        </div>
+                        <div class="content">
+                            <ul>
+                                <li><span>提升单元测试效率：</span>Wings能够自动生成驱动代码与用例以及对应的可视化数据表格，无需人工编写大量驱动代码，可快速完成单元测试，节省大量时间成本。</li>
+                                <li><span>单元测试可与系统测试结合：</span>在系统测试过程中，捕获函数运行的数据。当代码发生变更后，结合单元测试自动产生的驱动代码，针对相同的输入，对比输出，完成系统回放，对比差异性，适用于快速的向后兼容性测试。</li>
+                                <li><span>随机性测试：</span>可批量产生符合程序输入的大量随机性数据，观察程序的运行行为。</li>
+                                <li><span>提高单元测试覆盖率：</span>未来叠加测试数据搜索算法，可将单元测试的覆盖提升到很高水准，极大减轻右侧系统测试的压力和投入。Wings只需审核程序输入输出的模式，可直接满足其覆盖需求，彻底改变传统测试用例需要不断进行大量增改的落后模式。</li>
+                            </ul>
+                        </div>
+
+                        <div class="title">
+                            <img src="images/wings/verline.png"/> <span>解决方案</span>
+                            <p><img src="images/wings/line.png" width="100%"></p>
+                        </div>
+                        <div class="content">
+                            <span>（1）程序参数深度分析</span>
+                            <p>Wings通过编译器底层技术，将输入的源文件，按照函数为单位，形成模块对象。对象中包含函数使用的全局变量、输入参数、返回值等信息，供驱动函数模块和测试用例模块使用。每个文件作为一个单元，针对其中的每个函数的每个参数进行深度解析，对于嵌套类型，复杂类型等都可以实现精确的解析和分解，将复杂类型逐层讲解为基础数据类型，并产生参数结构的描述文件（PSD）。</p>
+                            <span>（2）函数用例驱动自动生成</span>
+                            <p>依据PSD文件的格式信息，自动生成被测源程序的所有驱动函数，单元测试过程不再依赖开发人员手动编写测试函数，只需将生成的驱动函数和被测源文件一起编译，即可执行测试并查看测试结果。测试驱动自动生成程序基于PSD描述，全自动构建驱动被测程序运行的所有参数，必须的全局变量，并可根据复杂变量的层级结构产生结构化的测试驱动程序，可以节省大量的单元测试用例的编写时间。</p>
+                            <span>（3）函数参数捕获代码生成模块</span>
+                            <p>依据PSD文件的格式信息，自动生成被测源程序的所有参数捕获代码，只需将生成的参数捕获函数与被测源文件一起编译，即在执行测试用例的过程中，即可捕获每个函数的参数信息，并且能够逐层输出复杂结构参数，并且按照一定的层次逻辑关系存储在JSON文件中。针对捕获的参数数据，结合单元驱动生成代码，利用遗传算法生成满足白盒测试的单元测试用例以及完成系统回放。</p>
+                            <span>（4）测试数据可视化表格与管理</span>
+                            <p>用于自动生成测试数据，测试数据与被测函数提取的信息相互对应，数据以一定的层次逻辑关系存储在JSON文件中。数据经过分解和展开后的数据类型是一一对应的。这些数据用户可以根据业务要求随意修改，并且用JSON文件进行结构化，层次化展示。其中的测试数据包括函数全局变量值、输入参数值以及函数的返回值。</p>
+                        </div>
+
+                        <div class="title">
+                            <img src="images/wings/verline.png"/> <span>技术优势</span>
+                            <p><img src="images/wings/line.png" width="100%"></p>
+                        </div>
+                        <div class="content">
+                            <span>Wings将任意复杂程序的程序参数进行深度解析。</span>
+                            <p>例如数组、结构体、指针、链表以及任意复杂结构的任意层级的嵌套。在深度解析的基础上，以全自动化技术生成参数的打印和输出程序，并自动插装在被测试程序中。当被测试程序运行后，可以通过专用软件捕获程序中每个函数模块运行的具体参数值。另外基于深度的参数解析，Wings可完成全自动编写调用被测试程序的代码。</p>
+                            <span>测试数据不需要人工准备，只需要在前序轮次中，通过参数捕获自动存储。</span>
+                            <p>假设前序测试用例运行正常，那么这些数据都可以作为后续程序级自动化测试的输入和进行校验的基础数据。而困扰自动化测试的测试脚本编写问题，将基于智能的PCP程序，通过输入深度分解的程序参数信息，全自动完成。</p>
+                            <span>Wings可以很好应用在回归测试阶段。</span>
+                            <p>当新的程序发布，可以很快验证哪些程序模块行为发生变化，哪些参数输入的组合会产生结果输出的变化。</p>
+                            <span>Wings参数捕获过程对测试方法没有特别要求。</span>
+                            <p>可在手工测试的情况下透明采集，也可在运行自动化测试用例过程中采集，甚至在生产环境中亦可捕获和采集，因此其参数基线数据库的附加成本很低。由于新一代自动化测试PCP技术可面向程序单元，所以它也可以作为单元测试的强有力的手段。另外， PCP还可以应用在高级单元和入口程序模块，作为系统测试工具的辅助效果也非常显著。</p>
+                        </div>
+                    </div>
+
+                </div>
+                <div id="operate" class="tab-pane fade">
+                    <div class="item_operate">
+                        <div style="font-size: 20px;color: #042954;font-weight: bold ;text-align: center">
+                            <span>操作说明</span>
+                        </div>
+                        <p>
+                            Wings程序级参数捕获与全自动用例驱动构建、回放系统（简称程序级全自动化）。该项技术的应用将使得自动化测试的录制和验证几乎以零人工参与的方式进行。
+                        </p>
+                        <p><img src="images/wings/wings.png" width="100%"/></p>
+                        <div class="title" style="padding-top: 10px;">
+                            <span>1.1 中英文切换</span>
+                        </div>
+                        <div class="content">
+                            <p>Wings可以设置不同的语言版本，用户依据习惯，自行选择，默认为中文。如下图所示：</p>
+                            <p><img src="images/wings/oper1.png"/></p>
+                        </div>
+
+                        <div class="title">
+                            <span>1.2 路径设置</span>
+                        </div>
+                        <div class="content">
+                            <p>打开Wings文件夹，直接运行wings.exe，点击文件，选择路径设置，弹出选择文件夹对话框，选择被测应用程序代码所在路径，如图所示：</p>
+                            <p><img src="images/wings/oper2.png"/></p>
+                            <p> 路径设置与被测源代码放置在同一层级，如图所示：</p>
+                            <p><img src="images/wings/oper2.png"/></p>
+                        </div>
+
+                        <div class="title">
+                            <span>1.3 分析生成</span>
+                        </div>
+                        <div class="content">
+                            <p>分析生成是根据星云测试指定软件分析被测程序里变量、函数等信息，最终以XML文件形式记录这些被测程序函数以及函数所需的参数及属性。生成的XML文件放置在Wings_Projects目录下的FunXML与GlobalXML中，FunXml文件夹是对函数的解析，GlobalXml文件夹是对全局变量的解析。如图所示：</p>
+                            <p><img src="images/wings/oper4.png"/></p>
+                            <p> FunXML中保存每个文件对应的函数信息的PSD结构，GlobalXML存储相同文件中对应函数的全局变量信息的PSD结构。</p>
+                            <p>点击功能操作，选择分析生成即可。</p>
+                            <p><img src="images/wings/oper5.png"/></p>
+                            <p>分析过程中会有相应的提示，比如，此时分析到哪个文件，文件分析的时间等，根据进度条确定文件是否完成全部分析。</p>
+                        </div>
+
+                        <div class="title">
+                            <span>1.4 Wings代码生成配置</span>
+                        </div>
+                        <div class="content">
+                            <p>代码生成部分，我们分为C/C++ 语言，不同语言可以生成驱动代码与参数捕获代码，代码生成之前，依据需求进行配置即可。</p>
+                            <p>点击文件操作，选择wings项目配置。</p>
+                            <img src="images/wings/oper6.png"/>
+                        </div>
+
+                        <div class="title_l">
+                            <span>1.4.1 驱动生成</span>
+                        </div>
+                        <div class="content">
+                            <p>驱动生成是根据分析生成的XML文件生成对应版本的驱动文件，驱动文件夹放置在当前项目的Wings_Projects/ZoaC文件夹下。驱动版本默认是ZoaC版本，如下图所示：</p>
+                            <p>操作如下：进行项目配置后，选择代码生成。驱动生成过程中会有相应的提示</p>
+                            <img src="images/wings/oper7.png"/>
+                            <p>生成用C语言写的的驱动文件，文件放置在当前项目的Wings_Projects/ZoaC/Driver_C文件夹下。</p>
+                            <p>生成用C++语言写的的驱动文件，文件放置在当前项目的Wings_Projects/ZoaC/Driver_CPP文件夹下。c++的驱动代码会在每个类的源文件中自动插入一个zoa_driver函数。</p>
+                        </div>
+
+                        <div class="title_l">
+                            <span> 1.4.2 参数捕获生成</span>
+                        </div>
+                        <div class="content">
+                            <p>参数捕获生成是根据分析生成的XML文件生成对应版本的参数捕获文件，参数捕获文件夹放置在当前项目的Wings_Projects/ZoaC/ZoaParam文件夹下。</p>
+                            <p>其中参数捕获需要在源文件中函数中相对应的自动插入函数信息。</p>
+                        </div>
+
+                        <div class="title">
+                            <span>1.5 驱动文件结构图</span>
+                        </div>
+                        <div class="content">
+                            <p>驱动文件结构图可以打开驱动文件和xml文件（双击是打开驱动文件，右击是选择打开xml文件）。</p>
+                            <p>结构图分为三层结构：第一层是驱动文件名，第二层是函数名，第三层是参数名。双击函数名和参数名都能快速的在右侧的编辑器里进行定位。</p>
+                            <img src="images/wings/oper8.png" width="100%"/>
+                        </div>
+
+                        <div class="title">
+                            <span>1.6 值生成</span>
+                        </div>
+                        <div class="content">
+                            <p>值生成是根据参数类型对其赋值，值生成的次数可以自行指定，非常智能化。值生成是在驱动文件的基础上做的，所以驱动生成操作后才能进行值生成。值生成的次数在驱动文件结构图里进行修改。</p>
+                            <p>具体操作如下：点击函数后面的测试次数，变成可编辑状态后填写次数，再进行值生成，就会有几组值，默认情况下是一组值。</p>
+                            <img src="images/wings/oper9.png" width="100%"/>
+                        </div>
+
+                        <div class="title_l">
+                            <span>1.6.1 数据表格展示</span>
+                        </div>
+                        <div class="content">
+                            <p>显示值生成的测试数据，并且可以对不定数组，链表等类型的大小进行添加和删除</p>
+                            <p>具体如图所示：</p>
+                            <img src="images/wings/oper10.png"/>
+                            <p>对链表或不定数组的添加，需要在对应参数的第一列，右击选择添加或者删除操作，如图所示：</p>
+                            <img src="images/wings/oper11.png"/>
+                        </div>
+
+                        <div class="title">
+                            <span>1.7 查找功能</span>
+                        </div>
+                        <div class="content">
+                            <p>在查找栏里输入查找对象，通过点击查找按钮和回车键都能实现查找功能。</p>
+                            <img src="images/wings/oper12.png"/>
+                        </div>
+
+                        <div class="title">
+                            <span>1.8 保存功能</span>
+                        </div>
+                        <div class="content">
+                            <p>如果想对驱动文件进行修改，无需重新另打开编辑器，在界面上就可以直接修改，修改完后点击保存，就能完成修改操作。完成后有相应的提示。</p>
+                            <img src="images/wings/oper13.png"/>
+                        </div>
+
+                        <div class="title">
+                            <span>1.9 模板添加</span>
+                        </div>
+                        <div class="content">
+                            <p>针对系统的类型和一些特殊类型，需要用户自己对变量进行赋值，比如：File这个类型等。</p>
+                            <p>模板添加可以自定义类型名，在方法里可以定义它的变量和函数。具体操作如下：点击功能操作，选择模板添加，弹出模板添加界面。</p>
+                            <img src="images/wings/oper14.png"/>
+                            <p>类型名每次添加都会进行检测，添加过的类型名不能重复添加。</p>
+                            <img src="images/wings/oper15.png"/>
+                            <p>添加过的类型名可以进行修改和删除。</p>
+                        </div>
+
+                        <div class="title">
+                            <span>1.10 类值文件生成</span>
+                        </div>
+                        <div class="content">
+                            <p>类的值生成主要是对整个类进行值的生成，针对c++的运算符重载，在重载的时候直接获取类的值。类的值生成都放置在Value/Value_RecordDecl.json文件中。默认都是两组值。</p>
+                            <img src="images/wings/oper16.png"/>
+                        </div>
+
+                        <div class="title">
+                            <span>1.11 STL标准库</span>
+                        </div>
+                        <div class="content">
+                            <p>STL标准库是针对C++的，主要是一些容器的赋值方式，这些容器和方式是需要用户自己添加的。</p>
+                            <img src="images/wings/oper17.png"/>
+                            <img src="images/wings/oper18.png" width="100%"/>
+                        </div>
+
+                        <div class="title">
+                            <span>1.12 获取key码</span>
+                        </div>
+                        <div class="content">
+                            <p>具体操作：点击key码->获取key序列号，会弹出对应对话框，把里面的序列号发生给我们，我们会返回给一个key.key文件，此文件就能获得权限。Key的序列号如下：</p>
+                            <img src="images/wings/oper19.png"/>
+                        </div>
+                    </div>
+
+                </div>
+                <div id="download" class="tab-pane fade">
+                    <div  class="item">
+                        <div class="row">
+                            <div class="col-xs-5 col-md-6">
+                                <ul>
+                                    <li style="text-align: center;font-weight: bold;font-size: 26px;">星云精准测试——Wings</li>
+                                    <li style="padding-top: 40px;padding-bottom: 40px;text-align: left">目前，Wings支持的系统有windows、linux平台的c/c++程序</li>
+                                    <div style="text-align: center"><a href="/swingdownload" ><input id="btn_download" type="button" value="立即下载"></a></div>
+                                </ul>
+                            </div>
+                            <div class="col-xs-3 col-md-6">
+                                <img src="images/wings/电脑元素图.png"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item1">应用场景</div>
+                    <div class="item2">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-5">
+                                <ul>
+                                    <li class="c_img"><img src="images/wings/devicelink.png" width="80px;" height="80px;"/></li>
+                                    <li class="c_txt">用于单元测试</li>
+                                    <li>wings能够自动生成驱动代码与用例以及对应的可视化数据表格，无需人工编写大量的驱动代码，完成单元测试。</li>
+                                </ul>
+                            </div>
+                            <div class="col-xs-2 col-md-2"></div>
+                            <div class="col-xs-6 col-md-5">
+                                <ul>
+                                    <li class="c_img"><img src="images/wings/datamap.png" width="80px;" height="80px;"/></li>
+                                    <li class="c_txt">用于随机性测试</li>
+                                    <li>可以批量产生符合程序输入的大量随机性数据，观察程序的运行行为。</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-xs-6 col-md-5">
+                                <ul>
+                                    <li class="c_img"><img src="images/wings/datacycle.png" width="80px;" height="80px;"/></li>
+                                    <li class="c_txt">用于单元测试与系统测试的结合</li>
+                                    <li>可以在系统测试的过程中，捕获函数运行的数据，当代码发生变更后，结合单元测试的自动产生的驱动代码，针对相同的输入，对比输出，完成系统回放，对比差异性。可用于快速的向后兼容性测试。</li>
+                                </ul>
+                            </div>
+                            <div class="col-xs-2 col-md-2"></div>
+                            <div class="col-xs-6 col-md-5">
+                                <ul>
+                                    <li class="c_img"><img src="images/wings/respurces.png" width="80px;" height="80px;"/></li>
+                                    <li class="c_txt">未来叠加测试数据搜索算法</li>
+                                    <li>可将单元测试的覆盖提升到很高水准，这样可减轻右侧系统测试的压力和投入。同时将不停设计用例满足覆盖的传统模式，转换为覆盖直接满足只需审核程序输入输出的模式。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script type="text/javascript" src="/javascripts/jquery.js"></script>
+<script type="text/javascript" src="/javascripts/main.js"></script>
+<script src="/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+<script type="text/javascript" src="/javascripts/main.js"></script>
+
+
+<script type="text/javascript">
+
+
+    $(document).ready(function () {
+        var local=location.href; //取得整个地址栏
+        var str=local.indexOf("=");
+        var t=local.substring(str+1);
+        if(t == "3"){
+            $("#li_intro").removeClass("active");
+            $("#li_download").addClass("active");
+            $("#Intro").removeClass("active in");
+            $("#download").addClass("active in");
+        }
+    });
+
+    $('.topnav > ul> li').each(function(index) {
+        if(index == 2)
+        {
+            $(this).addClass("on");
+        }
+        else
+        {
+            $("this").removeClass("on");
+        }
+    });
+
+</script>
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d3e7c3a19db9726e0657478dc875c9fc";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+</body>
+</html>

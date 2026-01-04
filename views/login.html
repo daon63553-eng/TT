@@ -1,0 +1,68 @@
+
+<% include header.html %>
+<link href="/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+<link rel="stylesheet" type="text/css" href="/stylesheets/style.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/header.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/login.css" />
+</head>
+
+<body style="background-color: #2D4E97;">
+<div id="wrap" class="login_body">
+    <div id="header">
+        <% include topbox.html %>
+    </div>
+
+    <div id="mainer" class="ver_align">
+        <div class="login_main">
+            <div class="logo"><img src="images/login/logo.png" /></div>
+            <div class="login_tip"><img src="images/login/tip.png" />用户名不能为空</div>
+            <div class="login_box">
+                <div class="item"><input type="text" class="input input1" id="usermail" placeholder="邮箱" /><br>
+                    <erroru></erroru>
+                </div>
+                <div class="item"><input type="password" class="input input2" id="password" placeholder="密码" /><br>
+                    <errorp></errorp>
+                </div>
+                <div class="item2"><label id="remeber_label"><input id="remember" type="checkbox" class="checkbox" name="remember" value="1" />记住密码</label><a href="/password.html">忘记密码？</a></div>
+                <div class="item3"><input name="submit" id="login_submit" type="submit" value="登 录" class="btn" /></div>
+
+                <% if(type == "enterprise") {%>
+                <div class="item4"><a href="/register.html?type=enterprise">立即注册</a></div>
+                <% }else if(type == "onlineTest"){ %>
+                <div class="item4"><a href="/register.html?type=onlineTest">立即注册</a></div>
+                <% }else{ %>
+                <div class="item4"><a href="/register.html">立即注册</a></div>
+                <% } %>
+                <!--<div class="item4"><a href="/register.html">立即注册</a></div>-->
+            </div>
+        </div>
+    </div>
+
+    <div id="footer">
+        <div class="footcopy" style="padding: 0px 0px !important;">
+            <div class="mainbox">
+                <div class="footcopy_l">
+                    <!--<a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=31011002001568"><img src="/images/footer/ga.png" />&nbsp;&nbsp;沪公网安备 31011002001568号</a>-->
+                    <a href="http://beian.miit.gov.cn"><img src="/images/footer/ga.png" />&nbsp;&nbsp;沪ICP备14018101号</a>
+                </div>
+                <div class="footcopy_r">Copyright © 苏州洞察云信息技术有限公司</div>
+                <div class="clear"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+<script type="text/javascript" src="/javascripts/jquery.js"></script>
+<script type="text/javascript" src="/javascripts/main.js"></script>
+<script type="text/javascript" src="/javascripts/login.js"></script>
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d3e7c3a19db9726e0657478dc875c9fc";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+</body>
+</html>

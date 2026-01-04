@@ -1,0 +1,51 @@
+<% include header.html %>
+<link href="/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+<link rel="stylesheet" type="text/css" href="/stylesheets/style.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/header.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/product.css" />
+</head>
+<body>
+
+<div id="wrap">
+
+    <div id="header">
+        <% include topbox.html %>
+        <div class="product_mban" ></div>
+    </div>
+
+    <div class="case_main1">
+        <a href="/goaccount" title="企业测试中心入口">
+            <button style="float: right;height: 28px;color: #FFF;border: 1px none;background-color: rgb(76, 158, 217);">企业测试中心入口</button>
+        </a>
+
+        <% if(result){ %>
+        <% for(var i=0;i<(result.length);i++){ %>
+        <ul>
+            <% if( (product_title =='有关于Horn-Android Edition产品的介绍') &&(result[i].title == '有关于Horn-Android Edition产品的介绍' || result[i].title == '有关于Horn-J2EE Edition产品的介绍')){ %>
+            <li style="padding-top: 30px;">
+                <%- result[i].detial %>
+            </li>
+            <% }else if(result[i].title == product_title){ %>
+                <%- result[i].detial %>
+                <% break; %>
+            <% } %>
+        </ul>
+        <% } %>
+        <% } %>
+    </div>
+
+</div>
+
+<script type="text/javascript" src="/javascripts/jquery.js"></script>
+<script type="text/javascript" src="/javascripts/main.js"></script>
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d3e7c3a19db9726e0657478dc875c9fc";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+</body>
+</html>

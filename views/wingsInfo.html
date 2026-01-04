@@ -1,0 +1,274 @@
+<% include header.html %>
+<link href="/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+<!--<link rel="stylesheet" type="text/css" href="/stylesheets/style.css" />-->
+<link rel="stylesheet" type="text/css" href="/stylesheets/header.css" />
+<!--<link rel="stylesheet" type="text/css" href="/stylesheets/product.css" />-->
+<link rel="stylesheet" type="text/css" href="/stylesheets/wingsInfo.css" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+</head>
+<body>
+
+<div id="wrap">
+
+    <div id="header">
+        <% include topbox.html %>
+        <div class="titleBck row">
+            <div class="col-xs-3 col-md-3"></div>
+            <div class="col-xs-6 col-md-6">
+                <ul style="padding: 170px 0px 30px 0px ">
+                    <li id="title">星云Wings单元、集成测试及系统级<br>结构覆盖采集工具</li>
+                    <li id="Intro">
+                        <div >
+                            在较少人工介入的情况下自动化的完成单元测试的过程，提高单元测试的效率，让开发人员能够从编写单元测试代码中解放出来，去更好完成功能。
+                        </div>
+                    </li>
+                    <div style="text-align:center;padding-top: 15px;">
+                        <input id="btn_video" type="button" class="btn btn_down" value="观看视频" onclick="showTip()">
+                    </div>
+                </ul>
+            </div>
+            <div class="col-xs-3 col-md-3"></div>
+        </div>
+    </div>
+    <div class="mainer">
+        <div class="imain2">
+            <div class="mainbox">
+                <div class="itit">产品特征</div>
+                <div class="ifeatures_list">
+                    <div class="item">
+                        <div class="item_m">
+                            <div class="img">
+                                <i class="t1"></i>
+                            </div>
+                            <div class="t">自动构建测试用例输入</div>
+                            <div class="m">自动化的针对目标程序构造输入用例，有效解决测试用例通用性问题</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item_m">
+                            <div class="img">
+                                <i class="t2"></i>
+                            </div>
+                            <div class="t">自动完成驱动编码</div>
+                            <div class="m">自动化针对目标程序完成静态分析，自动完成驱动代码编写过程</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item_m">
+                            <div class="img">
+                                <i class="t3"></i>
+                            </div>
+                            <div class="t">支持c/c++的高级数据结构</div>
+                            <div class="m">支持链表、容器、模板类等复杂数据结构</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item_m">
+                            <div class="img">
+                                <i class="t4"></i>
+                            </div>
+                            <div class="t">支持c/c++特殊类型赋值</div>
+                            <div class="m">Void * 、函数指针、接口等特殊类型</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item_m">
+                            <div class="img">
+                                <i class="t5"></i>
+                            </div>
+                            <div class="t">支持系统变量的自定义赋值</div>
+                            <div class="m">系统变量类型运用模板方式由用户自定义赋值参数</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item_m">
+                            <div class="img">
+                                <i class="t6"></i>
+                            </div>
+                            <div class="t">支持测试输入、输出的可视化表示</div>
+                            <div class="m">能够可视化展示测试用例，直观理解测试用例的结构</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item_m">
+                            <div class="img">
+                                <i class="t7"></i>
+                            </div>
+                            <div class="t">快速完成分析和编码过程</div>
+                            <div class="m">能够在极短时间内完成大规模程序的分析生成过程</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item_m">
+                            <div class="img">
+                                <i class="t8"></i>
+                            </div>
+                            <div class="t">能够获取运行时的输出用例</div>
+                            <div class="m">能够在程序运行过程中，捕获目标程序的输出用例</div>
+                        </div>
+                    </div>
+                    <div class="clear"></div>
+                </div>
+            </div>
+        </div>
+        <div class="imain3">
+            <div class="mainbox">
+                <div class="itit itit2">技术架构</div>
+                <div class="iframework"><img src="/images/wings/iimg1.png"></div>
+            </div>
+        </div>
+        <div class="imain4">
+            <div class="mainbox">
+                <div class="itit">优势功能</div>
+                <div class="iworks_list">
+                    <div class="item">
+                        <div class="img"><img src="/images/wings/5f1a85f59c4bd.png" /></div>
+                        <div class="con">
+                            <div class="t">代码静态分析</div>
+                            <div class="m">Wings能够快速提取目标程序的信息，获取参数、全局变量、成员变量等的类型信息。对于复杂数据类型，例如结构体、类等嵌套类型，能够逐层深入解析到基本类型。</div>
+                        </div>
+                    </div>
+                    <div class="item item_r">
+                        <div class="img"><img src="/images/wings/5f194a0b1a24b.png" /></div>
+                        <div class="con">
+                            <div class="t">自动构建测试驱动</div>
+                            <div class="m">
+                                Wings能够快速完成对c/c++函数和类驱动代码的自动构建，其构建过程如下：<br>
+                                · 构建类的构造函数与析构函数，创建与释放被测类对象<br>
+                                · 建被测函数的参数、全局变量，调用过程以及返回值信息<br>
+                                · 结合googletest 测试框架，自动构建返回值与预期输出代码的编写
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="imain5">
+            <div class="mainbox">
+                <div class="igoogle_list">
+                    <div class="item">
+                        <div class="img"><img src="/images/wings/5f194dd512820.png"></div>
+                        <div class="con">
+                            <div class="t">Wings能够支持任意类型以及面向对象的语法特性</div>
+                            <div class="m">Wings的主要特性是能够支持任意类型以及面向对象的语法特性，对于类型，能够支持基本类型 int、double、float、std::string 等、任意复杂的结构类型，结构体、联合体、枚举、链表、多级指针、数组、树、图等、任意复杂的类对象，标准库容器、自定义模板类。在语法层面：wings能够处理static函数、保护和私有函数、类中定义私有结构体、类中包含delete与default关键字的函数进行特殊处理、多态与复杂的类继承。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="imain6">
+            <div class="icase_list">
+                <div class="item1 item">
+                    <div class="mainbox">
+                        <div class="img"><img src="/images/wings/5f194a734b6aa.png"></div>
+                        <div class="con">
+                            <div class="t">参数捕获代码自动生成</div>
+                            <div class="m">Wings参数捕获功能主要是在运行时获取函数的参数，全局变量以及返回值的数据。</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="item2 item item_r">
+                    <div class="mainbox">
+                        <div class="img"><img src="/images/wings/5f1a90f21595b.png"></div>
+                        <div class="con">
+                            <div class="t">测试输入用例的构建</div>
+                            <div class="m">Wings针对不同类型，自动生成测试用例，并用数据表格可视化展示用例的层次结构。</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="item3 item">
+                    <div class="mainbox">
+                        <div class="img"><img src="/images/wings/5f1a8c9eabdfb.png"></div>
+                        <div class="con">
+                            <div class="t">特殊类型赋值</div>
+                            <div class="m">Wings处理不同类型，例如void*、函数指针、系统类型等特殊的类型，针对这些特殊的类型，Wings提供了不同的操作来进行特殊处理，例如模板、参数自动解析等</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="imain7">
+            <div class="mainbox">
+                <div class="itit itit2">为什么选择星云Wings</div>
+                <div class="iwhy_list">
+                    <div class="item">
+                        <div class="item_m">
+                            <div class="img"><i class="t1"></i></div>
+                            <div class="t">提高测试效率</div>
+                            <div class="m">自动为c/c++代码编写单元测试驱动。</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item_m">
+                            <div class="img"><i class="t2"></i></div>
+                            <div class="t">用于随机性测试</div>
+                            <div class="m">可以批量产生符合程序输入的大量随机性数据，观察程序的运行行为，解决安全性问题。</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item_m">
+                            <div class="img"><i class="t3"></i></div>
+                            <div class="t">向后兼容（回归）测试</div>
+                            <div class="m">用于程序级测试与系统测试的结合，可以在系统测试的过程中，捕获函数运行的数据，当代码发生变更后，结合自动产生的驱动代码，针对相同的输入，对比输出，完成系统回放，对比差异性。可以用于快速的向后兼容性测试。</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item_m">
+                            <div class="img"><i class="t4"></i></div>
+                            <div class="t">与覆盖测试结合</div>
+                            <div class="m">未来叠加测试数据搜索算法，可将单元测试的覆盖提升到很高水准，这样可减轻右侧系统测试的压力和投入。同时将不断设计用例满足覆盖的传统模式，转换为覆盖直接满足只需要审核程序输入输出的模式。</div>
+                        </div>
+                    </div>
+                    <div class="clear"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <% include footer.html %>
+</div>
+
+<script type="text/javascript" src="/javascripts/jquery.js"></script>
+<script type="text/javascript" src="/javascripts/main.js"></script>
+<script src="/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+<script type="text/javascript" src="/javascripts/main.js"></script>
+
+
+<script type="text/javascript">
+
+
+    $(document).ready(function () {
+        var local=location.href; //取得整个地址栏
+        var str=local.indexOf("=");
+        var t=local.substring(str+1);
+        if(t == "3"){
+            $("#li_intro").removeClass("active");
+            $("#li_download").addClass("active");
+            $("#Intro").removeClass("active in");
+            $("#download").addClass("active in");
+        }
+    });
+
+    $('.topnav > ul> li').each(function(index) {
+        if(index == 2)
+        {
+            $(this).addClass("on");
+        }
+        else
+        {
+            $("this").removeClass("on");
+        }
+    });
+
+</script>
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d3e7c3a19db9726e0657478dc875c9fc";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+</body>
+</html>

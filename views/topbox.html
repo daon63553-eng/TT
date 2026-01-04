@@ -1,0 +1,64 @@
+
+<div class="topbox">
+        <div class="mainbox">
+            <div class="logo"><img src="/images/logo.png" /></div>
+            <div class="topnav">
+                <ul>
+                    <li><a href="/index.html" >首页</a></li>
+                    <!--<li><a href="/goaccount">企业测试中心</a></li>-->
+                    <li><a href="/accountType.html" style="display: none">企业测试中心</a></li>
+                    <li class="dropdown"><a  data-toggle="dropdown" class="dropdown" >企业产品介绍</a>
+<!--                        <ul class="dropdown-menu" style="background-color: #182E5F">-->
+<!--                            <li><a href="/hornInfo.html">Horn-Java</a></li>-->
+<!--                            &lt;!&ndash;                            <li><a href="/wingsInfo.html">Wings-用例自动编码</a></li>&ndash;&gt;-->
+<!--                            <li><a href="http://www.codewings.net/" target="wings_window">Wings-用例自动编码</a></li>-->
+<!--                            <li><a href="/shellInfo.html">Shell-C/C++</a></li>-->
+<!--                            <li><a href="/pawInfo.html">Paw-IOS/OSX</a></li>-->
+<!--                        </ul>-->
+                        <ul class="dropdown-menu" style="background-color: #182E5F">
+                            <li><a>精准测试</a>
+                                <ul class="sub-nav">
+<!--                                    <li><a href="/hornInfo.html">Horn-Java</a></li>-->
+<!--                                    <li><a href="/shellInfo.html">Shell-C/C++</a></li>-->
+<!--                                    <li><a href="/armorInfo.html">Armor-JavaScript</a></li>-->
+                                    <li><a href="/productIntro.html?tab=Horn">Horn-Java</a></li>
+                                    <li><a href="/productIntro.html?tab=Shell-C">Shell-C/C++</a></li>
+                                    <li><a href="/pawInfo.html">Paw-IOS/OSX</a></li>
+                                    <li><a href="/productIntro.html?tab=Armor">Armor-JavaScript</a></li>
+                                </ul>
+                            </li>
+                            <li><a>单元测试</a>
+                                <ul class="sub-nav">
+                                     <li><a href="/wingsInfo.html">Wings-用例自动编码</a></li>
+<!--                                    <li><a href="http://www.codewings.net/" target="wings_window">Wings-用例自动编码</a></li>-->
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+<!--                    <li><a href="/case.html">企业案例介绍</a></li>-->
+                    <li><a href="/case_finance.html">企业案例介绍</a></li>
+                    <li><a href="/news.html">测试资讯</a></li>
+                    <li><a href="/qa.html" style="display: none">Q&A</a></li>
+                    <li><a href="/about.html">关于我们</a></li>
+<!--                    <li><a href="http://bbs.teststars.cc/">产品支持中心</a></li>-->
+                    <li><a href="/cooperation.html">商务合作</a></li>
+                </ul>
+            </div>
+            <div class="topuser">
+                <% if(locals.user){ %>
+                <div class="tit"><img src="/images/top/user.png" /><%= Username %></div>
+                <div class="con">
+                    <p class="t">余额</p>
+                    <p class="m"><b>0</b><a href="/account-onlinetest-records.html">交易记录</a></p>
+                    <a href="/account.html" class="f">账号管理</a>
+                    <a href="/logout.html" class="f">退出</a>
+                </div>
+                <% } else { %>
+                <div class="tit"><img src="/images/top/user.png" />
+                    <span><a href="/login.html" class="login"><i></i>登录</a></span>
+                    <span><a href="/register.html" class="regist"><i></i>注册</a></span>
+                </div>
+                <% } %>
+            </div>
+        </div>
+</div>

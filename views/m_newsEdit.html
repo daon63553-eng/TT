@@ -1,0 +1,105 @@
+<% include header.html %>
+<link href="/stylesheets/expandable.css" rel="stylesheet" type="text/css">
+<link href="/stylesheets/simplePagination.css" rel="stylesheet" type="text/css">
+<link href="/stylesheets/m_login.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" type="text/css" href="/stylesheets/jquery-labelauty.css">
+</head>
+<body>
+<nav class="m_nav">
+    <div class="container head_height">
+        <!-- BEGIN  NAVIGATION HEADER -->
+        <div class="m_title"><h4>TestStars 后台管理系统</h4></div>
+        <div class="nav_bar">
+            <i class="fa fa-user" style="color:#04A5E9;"> </i><%= m_name %>
+            <span> | </span>
+            <a id="loginout" href="/m_logout" style="color:#000">
+                <i class="fa fa-sign-out" style="color:#04A5E9;"></i>注销
+            </a>
+
+        </div>
+    </div>
+</nav>
+<div class="container">
+    <h4 style="margin-top: 30px;font-size: 15px;">
+        <span><a href="../../../../m_onlinetest_list.html" style="color: #B6B6B6;">在线测试申请表</a></span>
+        <span>|</span>
+        <span><a href="../../../m_user_list.html" style="color: #B6B6B6;">用户信息表</a></span>
+        <span>|</span>
+        <span><a href="../../m_news.html" style="color: #B6B6B6;">测试咨询发布</a></span>
+        <span>|</span>
+        <span><a href="../../m_newsDisplay.html">测试咨询总览</a></span>
+        <span>|</span>
+        <span><a href="/m_companyCase.html" style="color: #B6B6B6;">企业案例发布</a></span>
+        <span>|</span>
+        <span><a href="/m_companyCaseDisplay.html" style="color: #B6B6B6;">企业案例总览</a></span>
+        <span>|</span>
+        <span><a href="/m_product.html" style="color: #B6B6B6;">产品介绍发布</a></span>
+        <span>|</span>
+        <span><a href="/m_productDisplay.html" style="color: #B6B6B6;">产品介绍总览</a></span>
+        <span>|</span>
+        <span><a href="/m_offline_list.html" style="color: #B6B6B6;">离线调查表</a></span>
+        <span>|</span>
+        <span><a href="/m_offlineprotocol_list.html" style="color: #B6B6B6;">协议审核</a></span>
+    </h4>
+</div>
+<div class="container" style="  margin:0 auto" id="container-change">
+    <%if(aaa){ %>
+    <% for(var i=0;i<(aaa.length);i++){ %>
+    <% if(aaa[i].title == news_title){ %>
+    <form method="post" style="margin-left: 5%">
+        标题：<br/>
+        <input type="text" id="title" name="title" value="<%=aaa[i].title%>" readonly="readonly"/><br/>
+        作者：<br/>
+        <input type="text" id="author" name="author" value="<%=aaa[i].author%>" /><br/>
+        标签：<br/>
+        <input type="text" name="tag1" id="tag1" value="<%=aaa[i].tag1%>"/>
+        <input type="text" name="tag2" id="tag2" value="<%=aaa[i].tag2%>"/>
+        <input type="text" name="tag3" id="tag3" value="<%=aaa[i].tag3%>"/><br/>
+        评论链接地址：<br/>
+        <input type="text" id="commentLink" name="commentLink" value="<%=aaa[i].commentLink%>"/><br/>
+        咨询时间：<br/>
+        <input type="text" id="releaseTime" name="releaseTime" value="<%=aaa[i].releaseTime%>"/><br/>
+        图片：<br />
+        <textarea name="news_image" rows="1" cols="1" id="news_image"><%-aaa[i].news_image%></textarea><br />
+        <textarea rows="" cols="" name="schtmlnrg" id="schtmlnrg"style="display:none;"></textarea>
+        概述：<br/>
+        <textarea name="news_summary" id="news_summary" style="width: 60%;height: 80px"><%= aaa[i].news_summary%></textarea><br/>
+        正文：<br/>
+        <textarea name="news_detail" rows="20" cols="100" id="news_detail"><%-aaa[i].news_detail%></textarea><br/>
+        <textarea rows="" cols="" name="schtmlnr" id="schtmlnr" style="display:none;"></textarea>
+        <input type="button" style="text-align:center" id="edit_submit" value="确认修改"/>
+    </form>
+    <% } %>
+    <% } %>
+    <% } %>
+</div>
+<script type="text/javascript" src="/plugins/jquery-labelauty.js"></script>
+<script src="/plugins/jquery-1.10.2.min.js" type="text/javascript"></script>
+<script charset="utf-8" src="/KindEditor1/kindeditor-all-min.js"></script>
+<script charset="utf-8" src="/KindEditor1/lang/zh_CN.js"></script>
+<script>
+    var editor1;
+    var editor2;
+    KindEditor.ready(function(K) {
+        window.editor1 = K.create('textarea[name="news_image"]',{
+            uploadJson: '/uploadImg',
+            items: ['source','image'],
+            height:'400px',
+            width:'600px'
+        });
+    });
+    KindEditor.ready(function(K) {
+        window.editor2 = K.create('textarea[name="news_detail"]',{
+            uploadJson: '/uploadImg',
+            height:'650px',
+            width:'1200px'
+        });
+    });
+</script>
+<script src="/plugins/jquery.form.js" type="text/javascript"></script>
+<script src="/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+<script src="/javascripts/m_newsEdit.js"></script>
+<script src="javascripts/expandable.js"></script>
+<script src="/javascripts/simplePagination.js"></script>
+</body>
+</html>

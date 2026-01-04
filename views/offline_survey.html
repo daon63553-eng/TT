@@ -1,0 +1,139 @@
+<% include header.html %>
+<link href="/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+<link rel="stylesheet" type="text/css" href="/stylesheets/style.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/header.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/enterprise.css" />
+</head>
+
+<body>
+<form class="off_form ttform" id="submitNeed" method="post">
+    <input type="text" name="submitType" id="submitType" value="<%=Type%>" style="display: none;">
+    <div style="font-size: 20px; padding:40px 0px; text-align: center;">离线企业版需求调研单</div>
+    <div class="form-info">
+        <div class="titleInfo">公司名称：</div>
+        <div class="editInfo">
+            <input type="text" name="edit1" id="edit1" ><span class="tip">*(必填)</span>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div class="form-info">
+        <div class="titleInfo">使用部门：</div>
+        <div class="editInfo">
+            <input type="text" name="edit2" id="edit2" ><span class="tip">*(必填)</span>
+            <errorp></errorp>
+        </div>
+    </div>
+
+    <div>
+        <div class="titleInfo">1、所需要测试的系统，开发平台，语言等？</div>
+        <div>
+            <textarea rows="2" cols="100" name="edit3" id="edit3"></textarea>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div>
+        <div class="titleInfo">2、被测系统是否为交叉编译的系统？如果是，是哪些语言与系统？</div>
+        <div>
+            <textarea rows="2" cols="100" name="edit4" id="edit4"></textarea>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div>
+        <div class="titleInfo">3、是否有单元测试环节？贵司对白盒、灰盒测试技术的了解有多少？</div>
+        <div>
+            <textarea rows="2" cols="100" name="edit5" id="edit5"></textarea>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div>
+        <div class="titleInfo">4、贵司测试团队和研发团队的主要的沟通和协作方式是什么？是否可以实现交流过程透明化、数据化？</div>
+        <div>
+            <textarea rows="2" cols="100" name="edit6" id="edit6"></textarea>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div>
+        <div class="titleInfo">5、被测试软件的规模情况，属于大型软件（100w行以上），中型软件还是小型软件？</div>
+        <div>
+            <textarea rows="2" cols="100" name="edit7" id="edit7"></textarea>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div>
+        <div class="titleInfo">6、有没有测试数据可视化和自动化追溯机制？</div>
+        <div>
+            <textarea rows="2" cols="100" name="edit8" id="edit8"></textarea>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div>
+        <div class="titleInfo">7、软件版本发布后，如何进行回归测试？回归测试的周期是怎么样的？</div>
+        <div>
+            <textarea rows="2" cols="100" name="edit9" id="edit9"></textarea>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div>
+        <div class="titleInfo">8、回归测试遇到的最大困难是什么？</div>
+        <div>
+            <textarea rows="2" cols="100" name="edit10" id="edit10"></textarea>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div>
+        <div class="titleInfo">9、目前已经应用的测试工具和测试管理工具是什么？</div>
+        <div>
+            <textarea rows="2" cols="100" name="edit11" id="edit11"></textarea>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div>
+        <div class="titleInfo">10、企业目前实施测试的过程中主要的痛点和问题？</div>
+        <div>
+            <textarea rows="2" cols="100" name="edit12" id="edit12"></textarea>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div >
+        <div class="titleInfo">11、贵司被测系统主要是公司内部使用还是作为产品销售？</div>
+        <div>
+            <textarea rows="2" cols="100" name="edit13" id="edit13"></textarea>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div>
+        <div class="titleInfo">12、企业的软件版本更新的周期和频率如何？对于版本管理方面有何期待？</div>
+        <div>
+            <textarea rows="2" cols="100" name="edit14" id="edit14"></textarea>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div >
+        <div class="titleInfo">13、对于贵司待测的复杂软件系统，您最主要的诉求是什么？</div>
+        <div>
+            <textarea rows="2" cols="100" name="edit15" id="edit15"></textarea>
+            <errorp></errorp>
+        </div>
+    </div>
+    <div class="modal-footer ttbox_btn">
+        <span style="float: left;font-size: 12px;color: #E23838;" id="submit_err2"></span>
+        <div class="btnbox"><input type="submit" class="btn" value="提交" /></div>
+    </div>
+    </div>
+</form>
+
+<script type="text/javascript" src="/plugins/jquery-1.10.2.min.js"></script>
+<script src="/plugins/jquery.form.js" type="text/javascript"></script>
+<script src="/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+<script type="text/javascript" src="/javascripts/offline_submitNeed.js"></script>
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d3e7c3a19db9726e0657478dc875c9fc";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+</body>
+</html>

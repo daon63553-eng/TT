@@ -1,0 +1,70 @@
+<!-- 模态框（Modal） -->
+<div class="modal fade" id="Modal_userinfo" tabindex="-1" role="dialog"
+     aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="myModalLabel" style="  font-size: 14px;line-height: 29px;font-weight: bold;">
+                    用户信息
+                </h4>
+            </div>
+            <div style="border-bottom: 1px solid #E5E5E5;">
+                <div id="userInfo" style="margin-left: 19px;color: #AC40AD;" >
+                    <h5><span>用户ID：</span><span id="userId"></span></h5>
+                    <h5><span>注册的邮箱：</span><span id="email"></span></h5>
+                    <h5><span>用户名：</span><span id="username"></span></h5>
+                    <h5><span>个人联系电话：</span><span id="telephone"></span></h5>
+                    <h5><span>公司：</span><span id="company"></span></h5>
+                    <h5><span>职位：</span><span id="Office"></span></h5>
+                </div>
+            </div>
+            <div class="modal-header">
+                <h4 class="modal-title" style="  font-size: 14px;line-height: 29px;font-weight: bold;">
+                    账户开通
+                </h4>
+            </div>
+            <form id="MailForm"  method="post">
+                <div class="modal-body">
+                    <h5>选择用户类型：
+                        <select id="getfee" name="getfee">
+                            <option value="0" selected="true">普通用户</option>
+                            <option value="1">付费用户</option>
+                        </select>
+                    </h5>
+                    <h5>是否开通账号：
+                        <select id="whetherOpen" name="whetherOpen">
+                            <option value="0" selected="true">是</option>
+                            <option value="1">否</option>
+                        </select>
+                    </h5>
+                    <h5 style="display:none"><span>用户邮箱：</span><input type="text" id="no_email" name="no_email" style="width:200px"></span></h5>
+                    <h5 style="display:none"><span>序号ID：</span><input type="text" id="no_Id" name="no_Id" style="width:200px"></span></h5>
+                    <h5 style="display:none"><span>用户ID：</span><input type="text" id="uid" name="uid" style="width:200px"></span></h5>
+                    <h5 style="display:none"><span>邀请码：</span><input type="text" id="discount_code" name="discount_code" style="width:200px"></span></h5>
+                    <h5 style="display:none"><span>购买版本：</span><input type="text" id="payVersion" name="payVersion" style="width:200px"></span></h5>
+                    <h5 style="display:none"><span>用户姓名：</span><input type="text" id="name" name="name" style="width:200px"></span></h5>
+                    <h5><span>开通账号名：</span><input type="text" id="manager_user" name="manager_user" style="width:200px"></h5>
+                    <h5><span>路由地址：</span><select type="text" id="m_hostname" name="m_hostname" style="width:200px">
+                        <!-- <option value ="106.75.16.130">106.75.16.130</option>
+                         <option value ="123.59.94.118">123.59.94.118</option>
+                         <option value ="123.59.95.136">123.59.95.136</option>
+                         <option value ="120.131.81.111">120.131.81.111</option>-->
+                    </select>
+                    </h5>
+                    <h5><span>端口：</span><input type="text" id="m_post" name="m_post" style="width:200px" placeholder="如：3000"></h5>
+                    <h5><span>购买的月份：</span><input type="text" id="m_timeserve" name="m_timeserve" style="width:200px"></h5>
+                    <h5><span id="fileError" style="color:#ac2925;"></span></h5>
+                </div>
+                <div class="modal-footer" style="margin-top: -30px;border-top: 1px solid #fff;">
+                    <span style="  float: left;font-size: 12px;color: #E23838;" id="submit_err"></span>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">跳过
+                    </button>
+                    <button class="btn btn-primary"  type="submit" id="updateonlineInfo" style="font-size: 14px !important;padding: 7px 14px !important;  margin-top: 0px !important;">
+                        处理
+                    </button>
+
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal -->
+</div>

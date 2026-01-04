@@ -1,0 +1,184 @@
+
+<% include header.html %>
+<link href="/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+<link rel="stylesheet" type="text/css" href="/stylesheets/style.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/header.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/login.css" />
+</head>
+
+<body style="background-color: #2D4E97;">
+
+<div id="wrap" class="login_body">
+
+    <div id="header">
+        <% include topbox.html %>
+    </div>
+
+    <div id="mainer"  class="ver_align_register">
+        <div class="login_main login_main3">
+            <div role="tabpanel" style="padding-top:25px;">
+                    <div class="top_note" style="height:auto;"><span style="display: none">温馨提示：一个邮箱只能注册一种模式（在线测试或离线测试）</span><br>如果信息填写完整并正确，未来购买时会有价格优惠</div>
+                    <!--NAV TABS-->
+                    <ul class="nav nav-tabs" role="tablist" id="registerTab">
+                        <!--
+                        <% if(accountType == "onlineTest") {%>
+                        <li role="presentation" class="active">
+                            <% }else {%>
+                        <li role="presentation" >
+                            <% } %>
+
+                            <% if(accountType == "enterprise") {%>
+                                <a href="#employee_online" aria-controls="employee" role="tab" data-toggle="tab" style="display: none">在线测试企业用户注册</a>
+                            <% }else {%>
+                                <a href="#employee_online" aria-controls="employee" role="tab" data-toggle="tab">在线测试企业用户注册</a>
+                            <% } %>
+                        </li>
+
+                        <% if(accountType == "onlineTest") {%>
+                        <li role="presentation" >
+                        <% }else {%>
+                        <li role="presentation" class="active">
+                        <% } %>
+                            <% if(accountType == "onlineTest") {%>
+                             <a href="#employee_offline" aria-controls="person" role="tab" data-toggle="tab" style="display: none">离线测试企业用户注册</a>
+                            <% }else {%>
+                             <a href="#employee_offline" aria-controls="person" role="tab" data-toggle="tab">离线测试企业用户注册</a>
+                            <% } %>
+                        </li>
+                          -->
+
+                        <li role="presentation" class="active">
+                            <a href="#employee_offline" aria-controls="person" role="tab" data-toggle="tab">企业用户注册</a>
+                        </li>
+                    </ul>
+                    <!-- Tab panes -->
+                    <div class="tab-content">
+                        <!--
+                        <% if(accountType == "onlineTest") {%>
+                        <div role="tabpanel" class="tab-pane active login_box" id="employee_online" >
+                        <% }else {%>
+                        <div role="tabpanel" class="tab-pane  login_box" id="employee_online" >
+                        <% } %>
+                            <div class="item"><input id="emp_name" type="text" class="input" placeholder="姓名"/>*
+                                <e_regiser_emp_name></e_regiser_emp_name>
+                            </div>
+                            <div class="item"><input id="emp-call" type="text" class="input" placeholder="个人联系电话"/>*
+                                <e_emp_call></e_emp_call>
+                            </div>
+                            <div class="item"><input id="emp-email" type="text" class="input" placeholder="企业邮箱"/>*
+                                <e_emp-email></e_emp-email>
+                            </div>
+                            <div class="item"><input id="cword" type="text" class="input" placeholder="验证码"/><button id="cbtnSendCode" class="code">获取邮箱验证码</button>*
+                                <span id="e_emp_warnInfo" style="color:#f0ad4e"></span><br>
+                                <e_emp_word></e_emp_word>
+                            </div>
+                            <div class="item"><input id="emp-password" type="password" class="input" placeholder="密码"/>*
+                                 <e_emp_password></e_emp_password>
+                            </div>
+                            <div class="item"><input id="emp-password-repeat" type="password" class="input" placeholder="确认密码"/>*
+                                <e_emp_repassword></e_emp_repassword>
+                            </div>
+                            <div class="item"><input id="company-name" type="text" class="input" placeholder="公司名称"/>
+                                <e_com_name></e_com_name>
+                            </div>
+                            <div class="item"><input id="office" type="text" class="input" placeholder="公司职位"/>
+                                <e_emp_office></e_emp_office>
+                            </div>
+                            <div class="item"><input id="company-web" type="text" class="input" placeholder="官方网站"/>
+                                <e_com_web></e_com_web>
+                            </div>
+                            <div class="item"><input id="company-address" type="text" class="input" placeholder="公司地址"/>
+                                <e_com_addr></e_com_addr>
+                            </div>
+                            <div class="item"><input id="company-tel" type="text" class="input" placeholder="公司电话"/>
+                                <e_com_tel></e_com_tel>
+                            </div>
+                            <div class="item3"><input id="c-submit" name="submit" type="submit" value="立即注册" class="btn"/></div>
+                            <div class="item4"><a href="/login.html">已有账号</a></div>
+                        </div>
+                        -->
+                        <!--
+                        <% if(accountType == "onlineTest") {%>
+                        <div role="tabpanel" class="tab-pane  login_box" id="employee_offline">
+                        <% }else {%>
+                        <div role="tabpanel" class="tab-pane active login_box" id="employee_offline">
+                        <% } %>
+                        -->
+                        <div role="tabpanel" class="tab-pane active login_box" id="employee_offline">
+                            <!--<form method="post">-->
+                            <div class="item"><input id="offline_name" type="text" class="input" placeholder="姓名"/>*
+                                <e_offline_name></e_offline_name>
+                            </div>
+                            <div class="item"><input id="offline_call" type="text" class="input" placeholder="个人联系电话"/>*
+                                <e_offline_call></e_offline_call>
+                            </div>
+                            <div class="item"><input id="offline_email" type="text" class="input" placeholder="企业邮箱"/>*
+                                <e_offline_email></e_offline_email>
+                            </div>
+                            <div class="item"><input id="offline_word" type="text" class="input" placeholder="验证码"/><button id="btnSendCode" class="code">获取邮箱验证码</button>*
+                                <span id="e_offline_warnInfo" style="color:#f0ad4e"></span><br>
+                                <e_offline_word></e_offline_word>
+                            </div>
+                            <div class="item"><input id="offline_password" type="password" class="input" placeholder="密码"/>*
+                                <e_offline_password></e_offline_password>
+                            </div>
+                            <div class="item"><input id="offline_password-repeat" type="password" class="input" placeholder="确认密码"/>*
+                                <e_offline_repassword></e_offline_repassword>
+                            </div>
+                            <div class="item"><input id="offline_company-name" type="text" class="input" placeholder="公司名称"/>
+                                <e_offline_com_name></e_offline_com_name>
+                            </div>
+                            <div class="item"><input id="offline_office" type="text" class="input" placeholder="公司职位"/>
+                                <e_offline_emp_office></e_offline_emp_office>
+                            </div>
+                            <div class="item"><input id="offline_company-web" type="text" class="input" placeholder="官方网站"/>
+                                <e_offline_com_web></e_offline_com_web>
+                            </div>
+                            <div class="item"><input id="offline_company-address" type="text" class="input" placeholder="公司地址"/>
+                                <e_offline_com_addr></e_offline_com_addr>
+                            </div>
+                            <div class="item"><input id="offline_company-tel" type="text" class="input" placeholder="公司电话"/>
+                                <e_offline_com_tel></e_offline_com_tel>
+                            </div>
+
+                            <div class="item3"><input id="offline_submit" name="submit" type="submit" value="立即注册" class="btn"/></div>
+                            <div class="item4"><a href="login.html">已有账号</a></div>
+                            <!--</form>-->
+                        </div>
+                    </div>
+            </div>
+            <div style="margin-top: 50px"></div>
+        </div>
+        <div id="footer">
+            <div class="footcopy" style="padding: 0px 0px !important;">
+                <div class="mainbox">
+                    <div class="footcopy_l">
+                        <!--<a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=31011002001568"><img src="images/footer/ga.png" />&nbsp;&nbsp;沪公网安备 31011002001568号</a>-->
+                        <a href="http://beian.miit.gov.cn"><img src="/images/footer/ga.png" />&nbsp;&nbsp;沪ICP备14018101号</a>
+                    </div>
+                    <div class="footcopy_r">Copyright © 苏州洞察云信息技术有限公司</div>
+                    <div class="clear"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script type="text/javascript" src="javascripts/jquery.js"></script>
+<script src="/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+<script type="text/javascript" src="javascripts/main.js"></script>
+<script type="text/javascript" src="javascripts/register.js"></script>
+<script type="text/javascript" src="javascripts/register-req.js"></script>
+        <script>
+            var _hmt = _hmt || [];
+            (function() {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?d3e7c3a19db9726e0657478dc875c9fc";
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        </script>
+</body>
+</html>

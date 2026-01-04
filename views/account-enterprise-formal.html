@@ -1,0 +1,130 @@
+<% include header.html %>
+<link href="/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+<link rel="stylesheet" type="text/css" href="/stylesheets/style.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/header.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/enterprise.css" />
+</head>
+
+<!-- BEGIN BODY -->
+<body>
+<div id="header">
+    <% include topbox.html %>
+    <div class="mban" style="background:url(images/mban/qa.jpg) center top no-repeat;">
+        <div class="mban_m"><b>Q&A</b><br><span>Q&A</span></div>
+    </div>
+</div>
+
+<div class="page-container">
+    <div class="container clearfix"> <!--id="content"-->
+        <div class="col-md-3 enterprise_left">
+            <div role="tabpanel" class="left-nav-type">
+                <div class="top-main">企业管理中心</div>
+                <ul role="tablist">
+                    <a href="/goaccount-enterprise" class="title trial">试用客户</a>
+                    <ul class="content">
+                        <li role="presentation"><a href="/goaccount-enterprise">试用申请</a></li>
+                        <div class="probation">项目管理</div>
+                        <li role="presentation"><a href="/goaccount-enterprise">项目信息</a></li>
+                        <div class="probation">Licence管理</div>
+                        <li role="presentation"><a href="/goaccountlicense">设备管理</a></li>
+                        <li role="presentation"><a href="/goaccountlicense">Licence下载</a></li>
+                    </ul>
+                </ul>
+
+                <ul class="content">
+                    <a class="title formal" href="#">正式客户</a>
+                    <li role="presentation" class="active"><a href="#trial-1" aria-controls="trial-1" role="tab" data-toggle="tab" >审核授权</a></li>
+                    <div class="probation">Licence管理</div>
+                    <li><a href="/goaccountlicense" >设备管理</a></li>
+                    <li><a href="/goaccountlicense" >Licence下载</a></li>
+                </ul>
+            </div>
+        </div>
+        <!-- END CAROUSEL -->
+
+        <!-- BEGIN INFO BLOCK -->
+        <div class="col-md-9" >
+            <!-- BEGIN LISTS -->
+            <div class="tab-content">
+                <div role="tabpanel" class="tab-pane active" id="trial-1" style="min-height: 640px;">
+                    <div style="text-align: center;font-size: 25px;margin-top: 20px;">审核授权</div>
+                    <div role="tabpanel" class="test_nav" style="margin:20px 20px;">
+                        <ul role="tablist">
+                            <li role="presentation" class="active"><a href="#application-1" aria-controls="#application-1" role="tab" data-toggle="tab"><i class="t1"></i>提交合同号</a></li>
+                            <li role="presentation"><a href="#application-2" aria-controls="#application-2" role="tab" data-toggle="tab"><i class="t2"></i>合同审核</a></li>
+                            <li role="presentation"><a href="#application-3" aria-controls="#application-3" role="tab" data-toggle="tab"><i class="t3"></i>下载授权号证书</a></li>
+                            <li role="presentation"><a href="#application-4" aria-controls="#application-4" role="tab" data-toggle="tab"><i class="t4"></i>下载授权书</a></li>
+                            <div class="clear"></div>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content">
+                        <div role="tabpanel" class="tab-pane active" id="application-1" style="font-size: 14px; margin:50px 30px;">
+                            <form id="submit_contract" method="post">
+                                <div class="modal-body">
+                                    <div class="editInfo1"><span>合同号：</span><span><input type="text" id="contract_num" name="contract_num" style="width:300px; margin-bottom: 20px;"/></span></div>
+                                    <span id="contract_numError"></span>
+                                </div>
+                                <div class="modal-footer">
+                                    <span style="  float: left;font-size: 12px;color: #E23838;" id="submit_err"></span>
+                                    <button type="button" class="btn btn-default" data-dismiss="modal">重置</button>
+                                    <button type="submit" class="btn">确认</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="application-2">
+                            合同审核情况
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="application-3">
+                            下载授权号证书
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="application-4">
+                            <div>下载授权书</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- END INFO BLOCK -->
+    </div>
+</div>
+<!--END CONTENT -->
+<% include footer.html %>
+<% include right-href.html %>
+
+
+<!--[if lt IE 9]>
+<script src="/plugins/respond.min.js"></script>
+<![endif]-->
+<script src="/plugins/jquery-1.10.2.min.js" type="text/javascript"></script>
+<script src="/plugins/jquery.form.js" type="text/javascript"></script>
+<script type="text/javascript" src="/javascripts/main.js"></script>
+<script src="/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+<script src="/javascripts/enterprise.js" type="text/javascript"></script>
+<script type="text/javascript">
+    $('.topnav li').each(function(index) {
+        if(index ==6)
+        {
+            $(this).addClass("on");
+        }
+        else
+        {
+            $("this").removeClass("on");
+        }
+    });
+
+</script>
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d3e7c3a19db9726e0657478dc875c9fc";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+</body>
+
+</html>

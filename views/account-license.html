@@ -1,0 +1,258 @@
+<% include header.html %>
+<link href="/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+<link rel="stylesheet" type="text/css" href="/stylesheets/style.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/header.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/login.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/enterprise.css" />
+</head>
+
+<!-- BEGIN BODY -->
+<body>
+<div id="header">
+    <% include topbox.html %>
+    <div class="mban" style="background:url(/images/mban/qa.jpg) center top no-repeat;">
+        <div class="mban_m"><b>企业离线版云平台</b><br><span>TEST ENTERPRISE</span></div>
+    </div>
+</div>
+
+<div class="page-container">
+    <div class="container clearfix"> <!--id="content"-->
+        <div class="col-md-3 enterprise_left">
+            <div role="tabpanel" class="left-nav-type">
+                <!--<div class="top-main">企业离线版云平台</div>-->
+                <% if (Type =='linux'){%>
+                <div class="top-main">Shell-Linux/unix</div>
+                <% }else if(Type =='j2ee'){ %>
+                <div class="top-main">Horn-J2EE</div>
+                <% }else if(Type == 'wings'){ %>
+                <div class="top-main">Wings-C/C++</div>
+                <% } %>
+                <ul role="tablist">
+                    <a href="#" class="title formal">试用客户</a>
+                    <ul>
+                        <% if (Type =='linux'){%>
+                        <li role="presentation"><a href="/goaccount-enterprise-detial/linux" class="t">试用申请</a></li>
+                        <% }else if(Type =='j2ee'){ %>
+                        <li role="presentation"><a href="/goaccount-enterprise-detial/j2ee" class="t">试用申请</a></li>
+                        <% }else if(Type == 'wings'){ %>
+                        <li role="presentation"><a href="/goaccount-enterprise-detial/wings" class="t">试用申请</a></li>
+                        <% } %>
+                    </ul>
+                    <a href="#" class="title formal">项目管理</a>
+                    <ul class="content">
+                        <% if (Type =='linux'){%>
+                        <li role="presentation"><a href="/goaccount-enterprise-detial/linux" class="t">项目信息</a></li>
+                        <% }else if(Type =='j2ee'){ %>
+                        <li role="presentation"><a href="/goaccount-enterprise-detial/j2ee" class="t">项目信息</a></li>
+                        <% }else if(Type == 'wings'){ %>
+                        <li role="presentation"><a href="/goaccount-enterprise-detial/wings" class="t">项目信息</a></li>
+                        <% } %>
+
+                        <!--<li role="presentation"><a href="/goaccount-enterprise">试用申请</a></li>-->
+                        <!--<div class="probation">项目管理</div>-->
+                        <!--<li role="presentation"><a href="/goaccount-enterprise" >项目信息</a></li>-->
+
+                    </ul>
+                    <a href="#" class="title formal">License管理</a>
+                    <ul>
+                        <li role="presentation" class="active"><a href="#trial-3" aria-controls="trial-3" role="tab" data-toggle="tab" class="t">License申请</a></li>
+                        <!--<li role="presentation"><a href="#trial-4" aria-controls="trial-4" role="tab" data-toggle="tab" class="t">License下载</a></li>-->
+                    </ul>
+                </ul>
+            </div>
+        </div>
+        <!-- END CAROUSEL -->
+
+        <!-- BEGIN INFO BLOCK -->
+        <div class="col-md-9" >
+            <!-- BEGIN LISTS -->
+            <div class="tab-content">
+                <div role="tabpanel" class="tab-pane active" id="trial-3" style="min-height: 640px !important;">
+                    <% if(protocol_state=='-1'){ %>
+                    <div>请先提交试用协议</div>
+                    <%} else if(protocol_state=='0'){ %>
+                    <div>正在审核协议，请等待</div>
+                    <% }else if (protocol_state=='1'){ %>
+                    <div>协议未通过，请重新提交协议</div>
+                    <% }else{ %>
+                    <form id="replayLicense" class="edit-content mform" method="post" style="width:auto">
+                        <div class="item ">
+                            <div class="t">个人联系电话：</div>
+                            <div class="m" class="editInfo">
+                                <input type="text" name="persontel" class="input" id="persontel" placeholder="<%= PersonTel %>" value="<%= PersonTel %>" maxlength="11">
+                                <errorp></errorp>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="t">职位：</div>
+                            <div class="m" class="editInfo">
+                                <input type="text" name="office" class="input" id="office" placeholder="<%= Office %>" value="<%= Office %>" maxlength="30">
+                                <errorp></errorp>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="t">公司名称：</div>
+                            <div class="m" class="editInfo">
+                                <input type="text" name="comName"class="input" id="comName" placeholder="<%= CompanyName %>" value="<%= CompanyName %>"  maxlength="30">
+                                <errorp></errorp>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="t">公司地址：</div>
+                            <div class="m" class="editInfo">
+                                <input type="text" name="company-address" class="input" id="company-address" placeholder="<%= Address %>" value="<%= Address %>" maxlength="50">
+                                <errorp></errorp>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="t">公司电话：</div>
+                            <div class="m" class="editInfo">
+                                <input type="text" name="company-tel" class="input" id="company-tel" placeholder="<%= CompanyTel %>" value="<%= CompanyTel %>" maxlength="11">
+                                <errorp></errorp>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="t">公司网址：</div>
+                            <div class="m" class="editInfo">
+                                <input type="text" name="company-web" class="input" id="company-web" placeholder="<%= Website %>" value="<%= Website %>" maxlength="50">
+                                <errorp></errorp>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="t">设备编号：</div>
+                            <div class="m" class="editInfo">
+                                <input type="text" name="code-key" class="input" id="code-key">
+                                <span id="createError"></span>
+                                <errorp></errorp>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="t">申请原因：</div>
+                            <div class="m" class="editInfo">
+                                <input type="text" name="replay-reason" class="input" id="replay-reason">
+                                <errorp></errorp>
+                            </div>
+                        </div>
+                        <div>
+                            <span id="license_type" style="display: none"><%=Type%></span>
+                        </div>
+                        <% if(ReplayInfo.length <= 0){ %>
+                        <div>
+                            <div class="btnbox"><input type="submit" class="btn" value="申请" style="margin: 10px 0px 30px 0px"/></div>
+                        </div>
+                        <% } else { %>
+                        <button type="submit" ripple="" class="btn "  disabled="disabled" style="margin: 10px 0px 30px 0px">
+                            您已成功提交申请，随后商务会联系您发放license
+                        </button>
+                        <!--<div class="item">-->
+                            <!--<div class="t">联系我们：</div>-->
+                        <!--</div>-->
+                        <div style="padding-left: 15px">
+                            <div class="row" >
+                                <!--<div class="col-xs-1 col-sm-1 col-md-1"></div>-->
+                                <div class="col-xs-3 col-sm-3 col-md-3">
+                                    <div class="row">
+                                        <a href="http://wpa.qq.com/msgrd?v=3&uin=1953892121&site=qq&menu=yes">
+                                            <div class="col-xs-11 col-sm-11 col-md-11 contactus">
+                                                <div class="row">
+                                                    <div class="col-xs-3 col-sm-3 col-md-3"><img src="../images/enterprise/QQ.png" /></div>
+                                                    <div class="col-xs-9 col-sm-9 col-md-9" >1953892121</div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                        <div class="col-xs-1 col-sm-1 col-md-1"></div>
+                                    </div>
+                                </div>
+
+                                <div class="col-xs-3 col-sm-3 col-md-3">
+                                    <div class="row">
+                                        <div class="col-xs-1 col-sm-1 col-md-1"></div>
+                                        <div class="col-xs-11 col-sm-11 col-md-11 contactus">
+                                            <div class="row">
+                                                <div class="col-xs-3 col-sm-3 col-md-3"><img src="../images/enterprise/phone.png" /></div>
+                                                <div class="col-xs-9 col-sm-9 col-md-9" >18017932990</div>
+                                            </div>
+                                        </div>
+                                        <!--<div class="col-xs-1 col-sm-1 col-md-1"></div>-->
+                                    </div>
+                                </div>
+
+                                <div class="col-xs-6 col-sm-6 col-md-6">
+                                    <div class="row">
+                                        <!--<div class="col-xs-1 col-sm-1 col-md-1"></div>-->
+                                        <div class="col-xs-9 col-sm-9 col-md-9 contactus">
+                                            <div class="row">
+                                                <div class="col-xs-3 col-sm-3 col-md-3"><img src="../images/enterprise/email.png" /></div>
+                                                <div class="col-xs-9 col-sm-9 col-md-9"  style="font-size: 13px;">contact01@threadingtest.com</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-3 col-sm-3 col-md-3"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <% } %>
+                        <div id="submitproject_err"></div>
+                    </form>
+                    <% } %>
+                </div>
+                <div role="tabpanel" class="tab-pane" id="trial-4" style="min-height: 640px !important;font-size: 15px">
+                    <% if(protocol_state=='-1'){ %>
+                    <div>请先提交试用协议</div>
+                    <%} else if(protocol_state=='0'){ %>
+                    <div>正在审核协议，请等待</div>
+                    <% }else if (protocol_state=='1'){ %>
+                    <div>协议未通过，请重新提交协议</div>
+                    <% }else{ %>
+                        <% if(ReplayInfo.length <= 0){ %>
+                        <div>请申请license</div>
+                        <% } else { %>
+                        <p>设备编号license下载</p>
+                        <a class="btn" href="/download_Licence" style="text-decoration: none;">下载</a>
+                        <% } %>
+                     <% } %>
+                </div>
+            </div>
+        </div>
+
+        <!-- END INFO BLOCK -->
+    </div>
+</div>
+<!--END CONTENT -->
+<% include footer.html %>
+<% include right-href.html %>
+
+
+<!--[if lt IE 9]>
+<script src="/plugins/respond.min.js"></script>
+<![endif]-->
+<script src="/plugins/jquery-1.10.2.min.js" type="text/javascript"></script>
+<script src="/plugins/jquery.form.js" type="text/javascript"></script>
+<script type="text/javascript" src="/javascripts/main.js"></script>
+<script src="/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+<script src="/javascripts/enterprise.js" type="text/javascript"></script>
+<script type="text/javascript">
+    $('.topnav li').each(function(index) {
+        if(index ==6)
+        {
+            $(this).addClass("on");
+        }
+        else
+        {
+            $("this").removeClass("on");
+        }
+    });
+
+</script>
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d3e7c3a19db9726e0657478dc875c9fc";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+</body>
+
+</html>

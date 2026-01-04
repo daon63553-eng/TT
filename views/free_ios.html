@@ -1,0 +1,125 @@
+<!-- 模态框（Modal） -->
+<div class="modal fade ttbox_main" id="ios-Modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content ttbox">
+            <div class="modal-header">
+                <button type="button" class="close ttbox_close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <div class="modal-title ttbox_t">免费申请</div>
+                <div class="modal-title tt_info" id="myModalLabel">
+                    为感谢新老用户一直以来的鼓励和支持，星云在线测试平台实行30天企业测试免费（如着手项目未测试完可申请延期，免费试用时间总长度为60天，为您的在线项目测试留有充分的时间）。为了保证后续能更好的为您服务，请您填列清晰准确的信息，以备未来您的企业购买星云精准测试大企业离线各版本时，我们星云平台可根据贵公司的真实情况，做为优惠的依据。
+                </div>
+            </div>
+
+            <!--role="tabpanel" class="tab-pane form-info-content edit-content"--->
+            <form id="iosFrom" method="post" enctype='multipart/form-data' class="ttform">
+                <div class="modal-body">
+                    <div class="form-info item2">
+                        <div class="titleInfo">您将要申请的是：</div>
+                        <div class="editInfo"><span class="cate"><img src="images/test/IOS.png" />IOS/OSX</span></div>
+                    </div>
+                    <div class="form-info">
+                        <div class="titleInfo">用户名：</div>
+                        <div class="editInfo">
+                            <input type="text" name="name2" id="name2" placeholder="<%= Username %>" value="<%= Username %>" maxlength="10"><span class="tip">*(必填)</span>
+                            <errorp></errorp>
+                        </div>
+                    </div>
+                    <div class="form-info">
+                        <div class="titleInfo">个人联系电话：</div>
+                        <div class="editInfo">
+                            <input type="text" name="persontel2" id="persontel2" placeholder="<%= PersonTel %>"
+                                   value="<%= PersonTel %>" maxlength="11"><span class="tip">*(必填)</span>
+                            <errorp></errorp>
+                        </div>
+                    </div>
+                    <div class="form-info">
+                        <div class="titleInfo">职位：</div>
+                        <div class="editInfo">
+                            <input type="text" name="office2" id="office2" placeholder="<%= Office %>"
+                                   value="<%= Office %>" maxlength="20"><span class="tip">*(必填)</span>
+                            <errorp></errorp>
+                        </div>
+                    </div>
+                    <!--</div>-->
+                    <!--<div class="col-md-6">-->
+                    <div class="form-info">
+                        <div class="titleInfo">公司名称：</div>
+                        <div class="editInfo">
+                            <input type="text" name="companyName2" id="companyName2" placeholder="<%= CompanyName %>"
+                                   value="<%= CompanyName %>" maxlength="30"><span class="tip">*(必填)</span>
+                            <errorp></errorp>
+                        </div>
+                    </div>
+                    <div class="form-info">
+                        <div class="titleInfo">公司网址：</div>
+                        <div class="editInfo">
+                            <input type="text" name="website2" id="website2" placeholder="<%= Website %>"
+                                   value="<%= Website %>" maxlength="50"><span class="tip">*(必填)</span>
+                            <errorp></errorp>
+                        </div>
+                    </div>
+                    <div class="form-info">
+                        <div class="titleInfo">公司地址：</div>
+                        <div class="editInfo">
+                            <input type="text" name="address2" id="address2" placeholder="<%= Address %>"
+                                   value="<%= Address %>" maxlength="50"><span class="tip">*(必填)</span>
+                            <errorp></errorp>
+                        </div>
+                    </div>
+                    <div class="form-info">
+                        <div class="titleInfo">公司电话：</div>
+                        <div class="editInfo">
+                            <input type="text" name="companyTel2" id="companyTel2" placeholder="<%= CompanyTel %>"
+                                   value="<%= CompanyTel %>" maxlength="12"><span class="tip">*(必填)</span>
+                            <errorp></errorp>
+                        </div>
+                    </div>
+
+                    <div class="form-info">
+                        <div class="titleInfo">测试IPA名称：</div>
+                        <div class="editInfo">
+                            <input type="text" name="apkname2" id="apkname2" placeholder="KaiXin" value="" maxlength="20">
+                            <errorp></errorp>
+                        </div>
+                    </div>
+                    <div class="form-info">
+                        <div class="titleInfo">测试IPA类型：</div>
+                        <div class="editInfo">
+                            <input type="text" name="apktype2" id="apktype2" placeholder="社交类" value="" maxlength="20">
+                            <errorp></errorp>
+                        </div>
+                    </div>
+                    <div class="form-info file" >
+                        <div class="titleInfo">IPA图片：</div>
+
+                        <ul class="editInfo">
+                            <li><input type="text" name="apkpic2" id="APK-pic-name2" placeholder="KaiXin.png" value="" multiple="multiple"></li>
+                            <li>
+                               <a>选择文件</a>
+                                <input type="file" name="filename2" id="APK-pic2" class="selectFile_btn">
+                            </li>
+                            <li><span id="fileError_ios" style="color:#ac2925;"></span></li>
+                        </ul>
+                    </div>
+                </div>
+                <!--</div>-->
+                <div class="modal-footer ttbox_btn">
+                    <span style="float: left;font-size: 12px;color: #E23838;" id="submit_err2"></span>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                    <% if(isFree=='false' || (isFree=='true' && state=='0002')){ %>
+                    <button id="updateWholeInfo" type="submit" ripple="" class="btn btn2" >
+                        确认无误提交
+                    </button>
+                    <% } else { %>
+                    <button type="submit" ripple="" class="btn btn2"  disabled="disabled">
+                        您已申请,请勿重新提交
+                    </button>
+                    <% } %>
+                </div>
+            </form>
+
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal -->
+</div>

@@ -1,0 +1,234 @@
+﻿
+<% include header.html %>
+<link rel="stylesheet" type="text/css" href="stylesheets/style.css" />
+<link rel="stylesheet" type="text/css" href="stylesheets/header.css" />
+<link rel="stylesheet" type="text/css" href="stylesheets/index.css" />
+<!--<link rel="stylesheet" type="text/css" href="plugins/wow/animate.min.css" />-->
+</head>
+
+
+<body>
+<!--遮罩层-->
+<div id="mask"></div>
+<!--视频区-->
+<div id="videoModal">
+    <div id="closeBtn"><a>x</a></div>
+</div>
+
+<div id="wrap">
+    <div id="mainer">
+        <div class="topbox">
+            <div class="mainbox">
+<!--                <div class="title"><img src="/images/index/title.png" /></div>-->
+<!--                <div class="topuser" style="margin-top: -40px">-->
+                <div class="topuser">
+                    <% if(locals.user){ %>
+                    <div class="tit"><img src="/images/top/user.png" /><%= Username %></div>
+                    <div class="con">
+                        <p class="t">余额</p>
+                        <p class="m"><b>0</b><a href="/account-onlinetest-records.html">交易记录</a></p>
+                        <a href="/account.html" class="f">账号管理</a>
+                        <a href="/logout.html" class="f">退出</a>
+                    </div>
+                    <% } else { %>
+                    <div class="tit"><img src="/images/top/user.png" />
+                        <span><a href="/login.html" class="login"><i></i>登录</a></span>
+                        <span><a href="/register.html" class="regist"><i></i>注册</a></span>
+                    </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+
+        <div class="imain1">
+            <div class="ilogo"><img src="images/index/logo.png" /></div>
+            <div class="inav">
+                <div class="inav_m">
+                    <a href="/index.html"><b>首页</b><br><span>home page</span></a>
+<!--                    <a href="/accountType.html"><b>企业<br>测试中心</b><br><span>Enterprise center</span></a>-->
+                    <a href="/productIntro.html"><b>企业<br>产品介绍</b><br><span>Product <br>introduction</span></a>
+<!--                    <a href="/hornInfo.html"><b>企业<br>产品介绍</b><br><span>Product <br>introduction</span></a>-->
+<!--                    <a href="/case.html"><b>企业<br>案例介绍</b><br><span>Case introduction</span></a>-->
+                    <a href="/case_finance.html"><b>企业<br>案例介绍</b><br><span>Case introduction</span></a>
+                    <a href="/news.html"><b>测试资讯</b><br><span>Test information</span></a>
+<!--                    <a href="/qa.html"><b>Q&A</b><br><span>Q&A</span></a>-->
+                    <a href="/question-and-answer-common.html"><b>Q&A</b><br><span>Q&A</span></a>
+                    <!--<a href="http://106.75.16.130:8080/Intructs/"><b>论坛</b><br><span>Q&A</span></a>-->
+<!--                    <a href="http://bbs.teststars.cc/"><b>产品<br>支持中心</b><br><span>BBS</span></a>-->
+                    <a href="/about.html"><b>关于我们</b><br><span>About us</span></a>
+                    <a href="/cooperation.html"><b>商务合作</b><br><span>Cooperation</span></a>
+                </div>
+            </div>
+            <!--<div class="imain6">-->
+                <!--<div class="mainbox_def ">-->
+                    <!--<p class="declare_tit">-->
+                        <!--精准测试：由中国团队&#45;&#45;星云测试原创完成测试理念设计和商用产品研发的全新测试技术。在测试执行中，可全自动实现功能与源代码之间精准的可视化追溯路线、获取用例级的代码覆盖率等多种高级测试数据。-->
+                    <!--</p>-->
+                <!--</div>-->
+            <!--</div>-->
+            <div>
+                <div class="iban">
+                    <!--<a href="/product/有关于Horn-Android Edition产品的介绍.html" class="horn"></a>-->
+                    <!--<a href="/product/有关于Paw-iOS OSX Edition云平台的介绍.html" class="pow"></a>-->
+                    <!--<a href="/product/有关于Shell-Linux Unix Edition产品的介绍.html" class="wings"></a>-->
+<!--                    <a href="/hornInfo.html" class="horn"></a>-->
+                    <a href="/productIntro.html?tab=Horn" class="horn"></a>
+                    <a href="/wingsInfo.html" class="wings"></a>
+<!--                    <a href="http://www.codewings.net/" target="wings_window" class="wings"></a>-->
+<!--                    <a href="/shellInfo.html " class="shell"></a>-->
+                    <a href="/productIntro.html?tab=Shell-C" class="shell"></a>
+                    <a href="/pawInfo.html " class="pow"></a>
+<!--                    <a href="/armorInfo.html " class="armor"></a>-->
+                    <a href="/productIntro.html?tab=Armor" class="armor"></a>
+                    <!--<div><a href="/wingsInfo.html?id=3"><div class="wingsTip"></div></a></div>-->
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="imain2">
+            <div class="mainbox ">
+                <p class="declare_tit">
+                    特别申明：星云测试旗下所有产品设计思路、技术路线及视觉报表等，均已做过产权保护。如确实需要引用参考，涉及到产权保护及业务创新合作等事宜，请联系星云商务合作部。
+                </p>
+            </div>
+        </div>
+
+        <div class="imain3">
+            <div class="ipro_t">星云精准测试平台特点</div>
+            <div class="ipro_info">
+                <div class="item">
+                    <div class="t">国家专利，精准可信防篡改</div>
+                    <div class="m"><div class="ms"><p class="ts">国家专利，精准可信防篡改</p>星云测试拥有所有底层核心技术的发明专利。例如测试用例和代码的双向追溯、覆盖率可视化、回归测试用例选取等，一批关键核心技术的创新。通过这些技术星云测试在用例动态执行过程中，由计算机内部算法真实记录对应的程序运行逻辑，然后形成后面对测试数据进行精确分析的数据源基础。所以其底层程序运行的数据是没有办法也绝对不允许进行伪造和篡改的。</div></div>
+                    <div class="img"><img src="images/index/national_patent.png" /></div>
+                </div>
+                <div class="item">
+                    <div class="t">无惧变动，全生命周期管理</div>
+                    <div class="m"><div class="ms"><p class="ts">无惧变动，全生命周期管理</p>高效支持从研发到维护的软件全生命周期，使团队变动对系统的影响降到最低。精准测试主要侧重于系统级测试，在单元测试、集成测试、系统测试、验收测试、回归测试中，均能赋予测试数据强大的追溯能力。有力的打破了软件开发、测试、维护及管理人员等之间的数据孤岛状态，实现了软件测试过程和结果的高度精准可视化，在软件高可靠性和高可信度方面，提供了全面而有力的数据支撑。</div></div>
+                    <div class="img"><img src="images/index/PLM.png" /></div>
+                </div>
+                <div class="item">
+                    <div class="t">有效积累，完善测试资源库</div>
+                    <div class="m"><div class="ms"><p class="ts">有效积累，完善测试资源库</p>星云测试采集的测试数据和插装后分析到的静态结构信息，将作为大型企业系统大数据分析的基础数据。代码级的程序静态信息以及测试用例对应的海量动态测试的数据，这些多维度数据将作为大型企业系统大数据分析的基础数据；对本企业大量软件质量数据进行挖掘和分析，找到相关质量技术标准衡量的合理区间，避免常规错误；通过数据分析确定优异的开发方法和技术构件；通过质量大数据的分析结果，选择更加合理的技术方法，在设计阶段避免已知的缺陷</div></div>
+                    <div class="img"><img src="images/index/depth_detected.png" /></div>
+                </div>
+                <div class="item">
+                    <div class="t">实时分析，企业分布协同</div>
+                    <div class="m"><div class="ms"><p class="ts">实时分析，企业分布协同</p>精准测试采用了企业内部分布式测试方式，把信息孤岛连成信息大陆，让分布在不同区域、不同时间的项目成员们，可以实现协同测试与协同管理， 最终达到多人测试、数据实时汇总共享与追踪、测试过程与完成度一目了然等管理目标。</div></div>
+                    <div class="img"><img src="images/index/Real_time.png" /></div>
+                </div>
+                <div class="item">
+                    <div class="t">可视可信，提高项目质量</div>
+                    <div class="m"><div class="ms"><p class="ts">可视可信，提高项目质量</p>整体数据精准、可追溯，实现了各团队工作效率可视化管理，有效节源增效。所有数据由系统自动、原生录入，不可人工直接修改，保证数据精准和不可篡改，精准的测试数据可直接用于测试的过程管理和实效分析。为用户的项目把控起到非常实质性的保障作用</div></div>
+                    <div class="img"><img src="images/index/austerity_efficiency.png" /></div>
+                </div>
+                <div class="item">
+                    <div class="t">不同剖面，多维数据统计</div>
+                    <div class="m"><div class="ms"><p class="ts">不同剖面，多维数据统计</p>星云精准测试提供多个剖面的高可靠性测试质量进度追踪报表，有精准可靠的测试用例报表、测试缺陷报表、覆盖率报表、复杂度报表，测试人员报表等。多维数据企业统计功能帮助你从项目、团队、成员等多个维度对企业状况进行分析。 精准测试企业私有云可以自动识别测试设备、测试人员、测试用例等信息， 并自动关联对应信息。项目管理者可以充分了解整个项目的硬件资源使用、测试人员任务分配及测试进度等情况，并做数字化分析、管理和再调整。</div></div>
+                    <div class="img"><img src="images/index/muilt_statements.png" /></div>
+                </div>
+                <div class="item">
+                    <div class="t">数据交付，完成数字化转型</div>
+                    <div class="m"><div class="ms"><p class="ts">数据交付，完成数字化转型</p>提高软件交付质效、实现快速迭代持续交付，有效呈现测试价值。企业内网测试云平台建设、明确各工程活动环节的交付物和交付标准，并将质量验证标准、验证手段和监控工具嵌入流水线，保证各环节的有效性，对质量趋势进行提示和预警，及早发现缺陷，实现质量可视、过程可追溯、可审计。</div></div>
+                    <div class="img"><img src="images/index/auto_identify.png" /></div>
+                </div>
+                <div class="item">
+                    <div class="t">高效专业，技术方案精湛</div>
+                    <div class="m"><div class="ms"><p class="ts">高效专业，技术方案精湛</p>技术对接、平台优化等速度快。星云精准测试全部为自主知识产权，在上海、苏州、西安、北京、深圳等多地有研发与技术支持中心，可快速响应企业技术方面的深化需求。“星云测试”的团队成员精通软件测试领域，年富力强、思维敏捷。具备众多超大型系统软件的实施、使用经验。</div></div>
+                    <div class="img"><img src="images/index/local_tech.png" /></div>
+                </div>
+                <div class="item">
+                    <div class="t">大型项目，实施经验丰富</div>
+                    <div class="m"><div class="ms"><p class="ts">大型项目，实施经验丰富</p>最大可支撑上亿级代码量的超大型高复杂系统软件的测试任务，千位工程师同时在线的测试数据合并与分析。星云测试平台有300多个接口，可以满足未来各种测试工具的接入与管理，是建设“测试中台”的核心组件。可以协助用户的内部云平台建设，实现软件系统质量可视、可追溯、过程可视可审计的目标，完成质量趋势的提示和预警、建立测试数据资产资源池的数字化转型。</div></div>
+                    <div class="img"><img src="images/index/large_project.png" /></div>
+                </div>
+                <div class="item">
+                    <div class="t">提高质量，降本增效</div>
+                    <div class="m"><div class="ms"><p class="ts">提高质量，降本增效</p>星云精准测试工具智能推荐软件的差异性变化，能够在较低的成本投入下实现高质量的测试，减少对人工分析的依赖。与传统的测试计划相比，精准测试不仅提高了测试效率，还降低了因人工错误导致的风险。通过精准测试，企业能够在确保测试质量的同时，大幅减少对人力资源的依赖，从而节约成本并提升测试的整体效能。</div></div>
+                    <div class="img"><img src="images/index/high_result.png" /></div>
+                </div>
+                <div class="item">
+                    <div class="t">数据驱动，精准可靠</div>
+                    <div class="m"><div class="ms"><p class="ts">数据驱动，精准可靠</p>星云测试以数据为核心，能够实时汇总并共享测试数据，使得测试过程与完成度一目了然。测试管理者可以轻松获取项目多个维度的分析数据，通过数字化分析与管理，测试管理者可以及时做出调整，确保测试活动高效进行。</div></div>
+                    <div class="img"><img src="images/index/Accurate_reliable.png" /></div>
+                </div>
+                <div class="item">
+                    <div class="t">数据交流，高效可视</div>
+                    <div class="m"><div class="ms"><p class="ts">数据交流，高效可视</p>精准测试可以以测试工作为中心，为企业建立跨需求、开发、测试等部门的协作平台，解决开发和测试团队间存在的沟通效率问题。为开发和测试构建一座沟通的桥梁，进行数字化、可视化交流，开发和测试围绕星云测试的测试分析数据，可以快速修复测试漏洞，增强测试的时效性和充分性。</div></div>
+                    <div class="img"><img src="images/index/Effective_visual.png" /></div>
+                </div>
+                <div class="item">
+                    <div class="t">版本管理，尽在掌握</div>
+                    <div class="m"><div class="ms"><p class="ts">版本管理，尽在掌握</p>星云测试的所有数据分析结果都特别考虑了迭代中版本对于数据的聚合需求，如同专为敏捷场景下应用快速迭代的特性而设计的。 你可以随时上传更新版本，所有历史版本都会保存，并随时出具精准版本对比报表来反映新版本的各种细微变化。</div></div>
+                    <div class="img"><img src="images/index/version_management.png" /></div>
+                </div>
+                <div class="item">
+                    <div class="t">本地部署，敏捷对接</div>
+                    <div class="m"><div class="ms"><p class="ts">本地部署，敏捷对接</p>星云测试支持本地化部署，支持与敏捷开发测试模式无缝对接，为团队提供了灵活的测试解决方案，支持与DevOps对接、自动化测试对接、测试管理平台对接，从而加速开发测试的迭代速度。</div></div>
+                    <div class="img"><img src="images/index/global_distribution.png" /></div>
+                </div>
+                <div class="item">
+                    <div class="t">高效接入，提质增效</div>
+                    <div class="m"><div class="ms"><p class="ts">高效接入，提质增效</p>星云测试为用户提供了一站式的测试解决方案，涵盖了从测试用例录制、代码覆盖率统计、代码差异解析到测试用例推荐的全流程。通过精准测试，企业可以实现用例的智能推荐，使得回归测试用例的数量得以精简且更具针对性，从而大幅提高回归测试效率和测试质量。</div></div>
+                    <div class="img"><img src="images/index/wifi_support.png" /></div>
+                </div>
+                <div class="clear"></div>
+            </div>
+        </div>
+
+        <div class="imain5">
+            <div class="mainbox">
+                <div class="iabout">
+
+                    <div class="t">星云测试概述</div>
+                    <div class="m">
+                        <p>星云测试是软件测试业领先技术方法“精准测试”方法体系的发起方和成熟、领先的商业产品研发厂商引领者。精准测试技术是由星云测试团队原创完成测试理念设计和商用产品研发的全新测试技术，旨在黑盒测试用例执行过程中，全自动建立软件系统的功能点与源代码之间追溯机制，获取功能点相关的代码覆盖率并进行精准回归等测试用例深度辅助分析的测试方法，是测试工业界首次同时使用测试用例及其相关代码两个关键因子进行质量综合考量和分析的创新测试方法体系。
+                        </p><p>星云精准测试有力的打破了软件开发、测试、维护及管理人员等之间的数据孤岛状态，实现了软件测试过程和结果的高度精准可视化，在软件高可靠性和高可信度方面，提供了强有力的数据支撑。精准测试可以在黑盒功能测试的时候同步完成数据采集和分析计算，让采用最基本的“点测”团队也可轻易切入到精准测试模式。星云精准测试体系更侧重于系统级测试，关键核心技术有：测试用例和代码逻辑的双向追溯，测试示波器、覆盖率可视化、回归测试用例的自动选取、缺陷最后执行时序分析、智能缺陷定位、敏捷环境下多版本白盒测试数据的聚合、聚类分析、结合代码结构与动态数据的测试漏洞检出等。
+                    </p><p>星云精准测试基于的用例代码关联关系的核心数据模型适用于任何形态的软件系统，因此精准测试可应用于各种软件包括嵌入式系统、分布式系统、web应用系统、单机软件系统等各类软件的测试，并且完全不受限于被测试软件本身的业务需求。</p></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!--<div id="fullbg" onclick="closeBg();">
+    </div>
+    <div id="dialog" class="itemDiv wow bounceInDown animated">
+        <p class="close"><a href="#" onclick="closeBg();">关闭</a></p>
+        <div style="text-align: center;color:#ffffff;"><img src="images/index/logo.png" height="50px"></div>
+        <div style="text-align: center;color:#ffffff;padding-top: 5px;font-size: 22px"><b>《软件测试架构实践与精准测试》新书免费送</b></div>
+        <div style="text-align: center;color:#ffffff;font-size: 20px;font-family: SimSun;">星云测试新年巨献 测试好礼免费领取</div>
+        <div style="text-align: center;padding-top: 2px;">
+            <a href="/newYearsActivity.html" target="_blank">
+                <button style="background:none; border-style:solid;border-width:3px;color:#ffffff;
+                border-color: #A0A0A0;border-radius: 4px;height: 25px;width: 70px"><b>立即领取</b></button>
+            </a>
+        </div>
+    </div>-->
+
+    <!--右下角悬浮图片开始-->
+    <div id="car_dialog" style="display:none">
+        <button id="btn_close" class="btn"></button>
+        <a href="/case_car.html"><div class="car"></div></a>
+    </div>
+    <!--右下角悬浮图片结束-->
+
+    <% include footer.html %>
+    <% include right-href.html %>
+</div>
+<script type="text/javascript" src="javascripts/jquery.js"></script>
+<script type="text/javascript" src="javascripts/main.js"></script>
+<script type="text/javascript" src="javascripts/index.js"></script>
+<!--<script type="text/javascript" src="plugins/wow/wow.min.js"></script>-->
+
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d3e7c3a19db9726e0657478dc875c9fc";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+</body>
+</html>

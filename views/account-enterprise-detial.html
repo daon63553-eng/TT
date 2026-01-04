@@ -1,0 +1,766 @@
+<% include header.html %>
+<link href="/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+<link href="/plugins/bootstrap/css/bootstrap-table.min.css" rel="stylesheet" type="text/css"/>
+<link rel="stylesheet" type="text/css" href="/stylesheets/style.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/header.css" />
+<link rel="stylesheet" type="text/css" href="/stylesheets/enterprise.css" />
+</head>
+
+<!-- BEGIN BODY -->
+<body>
+<div id="header">
+    <% include topbox.html %>
+    <div class="mban" style="background:url(/images/mban/qa.jpg) center top no-repeat;">
+        <div class="mban_m"><b>企业离线版云平台</b><br><span>TEST ENTERPRISE</span></div>
+    </div>
+</div>
+
+<div class="page-container">
+    <div class="container clearfix"> <!--id="content"-->
+        <div class="col-md-3 enterprise_left">
+            <div role="tabpanel" class="left-nav-type">
+                <% if (Type =='linux'){%>
+                    <div class="top-main">Shell-Linux/unix</div>
+                <% }else if(Type =='j2ee'){ %>
+                    <div class="top-main">Horn-J2EE</div>
+                <% }else if(Type == 'wings'){ %>
+                    <div class="top-main">Wings-C/C++</div>
+                <% } %>
+                <!--<div class="top-main">企业离线版云平台</div>-->
+                <ul role="tablist">
+                    <ul>
+                        <a href="#" class="title formal">试用客户</a>
+                        <li role="presentation" class="active"><a href="#trial-1" aria-controls="trial-1" role="tab" data-toggle="tab" class="t">试用申请</a></li>
+                        <a href="#" class="title formal">项目管理</a>
+                        <li role="presentation"><a href="#trial-2"  aria-controls="trial-2" role="tab" data-toggle="tab" class="t">项目信息</a></li>
+                    </ul>
+
+                    <ul>
+                        <a href="#" class="title formal">License管理</a>
+                        <% if (Type =='linux'){%>
+                            <!--<li role="presentation"><a href="/goaccountlicense/linux" class="t">设备管理</a></li>-->
+                        <li role="presentation"><a href="/goaccountlicense/linux" class="t">License申请</a></li>
+                            <!--<li role="presentation"><a href="/goaccountlicense/linux" class="t">License下载</a></li>-->
+                        <% }else if(Type =='j2ee'){ %>
+                            <li role="presentation"><a href="/goaccountlicense/j2ee" class="t">License申请</a></li>
+                            <!--<li role="presentation"><a href="/goaccountlicense/j2ee" class="t">License下载</a></li>-->
+                        <% }else if(Type == 'wings'){ %>
+                            <li role="presentation"><a href="/goaccountlicense/wings" class="t">License申请</a></li>
+                            <!--<li role="presentation"><a href="/goaccountlicense/wings" class="t">License下载</a></li>-->
+                        <% } %>
+                    </ul>
+                </ul>
+            </div>
+        </div>
+        <!-- END CAROUSEL -->
+
+        <!-- BEGIN INFO BLOCK -->
+        <div class="col-md-9" >
+            <!-- BEGIN LISTS -->
+            <div class="tab-content">
+                <div role="tabpanel" class="tab-pane active" id="trial-1" style="min-height: 640px;">
+                    <div style="text-align: center;font-size: 25px;margin-top: 20px;">企业试用申请</div>
+                    <div role="tabpanel" class="test_nav" id="apply_nav" style="margin:20px 20px;">
+                        <% if(isSubmitNeed=='false'){ %>
+                        <ul role="tablist" class="content">
+                            <li role="presentation" class="active"><a href="#application-1" aria-controls="#application-1" role="tab" data-toggle="tab"><i class="t1"></i>填写客户需求表</a></li>
+                            <!--<li role="presentation"><a><i class="t4"></i>实施指南</a></li>-->
+                            <li role="presentation"><a><i class="t4"></i>联系我们</a></li>
+                            <li role="presentation"><a><i class="t2"></i>试用认证</a></li>
+                            <li role="presentation"><a><i class="t3"></i>等待审核</a></li>
+                            <li role="presentation"><a><i class="t5"></i>软件下载</a></li>
+                            <div class="clear"></div>
+                        </ul>
+                        <% }else if(SubmitProt=='0000'){ %>
+                        <ul role="tablist" class="content">
+                            <li role="presentation" class="active"><a href="#application-1" aria-controls="#application-1" role="tab" data-toggle="tab"><i class="t1"></i>填写客户需求表</a></li>
+                            <!--<li role="presentation"><a href="#application-4" aria-controls="#application-4" role="tab" data-toggle="tab"><i class="t4"></i>下载实施指南</a></li>-->
+                            <li role="presentation"><a href="#application-6" aria-controls="#application-6" role="tab" data-toggle="tab"><i class="t4"></i>联系我们</a></li>
+                            <li role="presentation"><a href="#application-2" aria-controls="#application-2" role="tab" data-toggle="tab"><i class="t2"></i>试用认证</a></li>
+                            <li role="presentation"><a ><i class="t3"></i>等待审核</a></li>
+                            <li role="presentation"><a ><i class="t5"></i>下载软件</a></li>
+                            <div class="clear"></div>
+                        </ul>
+                        <% }else { %>
+                        <ul role="tablist" class="content">
+                            <li role="presentation" class="active"><a href="#application-1" aria-controls="#application-1" role="tab" data-toggle="tab"><i class="t1"></i>填写客户需求表</a></li>
+                            <!--<li role="presentation"><a href="#application-4" aria-controls="#application-4" role="tab" data-toggle="tab"><i class="t4"></i>下载实施指南</a></li>-->
+                            <li role="presentation"><a href="#application-6" aria-controls="#application-6" role="tab" data-toggle="tab"><i class="t4"></i>联系我们</a></li>
+                            <li role="presentation"><a href="#application-2" aria-controls="#application-2" role="tab" data-toggle="tab"><i class="t2"></i>试用认证</a></li>
+                            <li role="presentation"><a href="#application-3" aria-controls="#application-3" role="tab" data-toggle="tab"><i class="t3"></i>等待审核</a></li>
+
+                            <% if (Type =='j2ee'){%>
+                                <li role="presentation"><a id="j2ee-downloadlist" href="#application-5" aria-controls="#application-5" role="tab" data-toggle="tab"><i class="t5"></i>下载软件</a></li>
+                            <% }else if(Type =='linux'){ %>
+                                <li role="presentation"><a id="linux-downloadlist" href="#application-5" aria-controls="#application-5" role="tab" data-toggle="tab"><i class="t5"></i>下载软件</a></li>
+                            <% }else if(Type == 'wings'){ %>
+                                <li role="presentation"><a id="wings-downloadlist" href="#application-5" aria-controls="#application-5" role="tab" data-toggle="tab"><i class="t5"></i>下载软件</a></li>
+                            <% } %>
+
+                            <div class="clear"></div>
+                        </ul>
+                        <% } %>
+                    </div>
+                    <div class="tab-content" id="apply_content">
+                        <div role="tabpanel" class="tab-pane active" id="application-1" style="font-size: 15px; margin:50px 30px;">
+
+                            <% if(isSubmitNeed=='false'){ %>
+                            星云测试将为客户在其本地环境下，搭建、部署企业专属离线私有云，并根据客户的需求提供一系列的技术专属支持。
+                            为使星云能以最快的速度为贵单位服务，请您耐心填好下面简单的“离线企业版需求调研单”，随后我们的专业团队将在第一时间与您联络，并期待与您做更为深入的技术与商务交流
+                            <br/>
+
+                            <!-- IE浏览器 button 超链接失效-->
+                            <!--<button class="btn"><a href="/offline_survey/<%= Type %>">离线企业版需求调研单</a></button>-->
+                            <a  class="btn" href="/offline_survey/<%= Type %>">离线企业版需求调研单</a>
+                            <% }else if(isSubmitNeed=='true'){ %>
+                            <hr>
+                            <div>您的客户需求表已提交，请继续下载试用协议完成试用流程。</div>
+                            <% } %>
+
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="application-2" style="font-size: 15px">
+                            <div>下载试用协议，填写完之后提交协议。</div>
+                            <br/>
+                            <a class="btn" href="/download/protocol" style="text-decoration: none;">下载</a>
+                            <hr>
+                            <% if (Type =='linux'){%>
+                                <form id="upload_protocol_linux" method="post" enctype="multipart/form-data">
+                                <ul class="editInfo2">
+                                    <li><input type="text" name="apkpic" id="protocol-file-name" value="" style="width:400px;"></li>
+                                    <li>
+                                        <a>选择文件</a>
+                                        <input type="file" name="filename" id="protocol-file" class="selectFile_btn">
+                                    </li>
+                                    <li><span id="fileError"></span></li>
+                                </ul>
+                                <% if(SubmitProt=='0000' || protocol_state=='1'){ %>
+                                <button class="uploadfile" type="submit">上传</button>
+                                <div id="submit_err"></div>
+                                <% }else { %>
+                                <button type="submit" disabled="disabled" class="btn uploadfile">已上传</button>
+                                <% } %>
+                            </form>
+                            <% }else if(Type =='j2ee'){ %>
+                                <form id="upload_protocol_j2ee" method="post" enctype="multipart/form-data">
+                                <ul class="editInfo2">
+                                    <li><input type="text" name="apkpic" id="protocol-file-name" value="" style="width:400px;"></li>
+                                    <li>
+                                        <a>选择文件</a>
+                                        <input type="file" name="filename" id="protocol-file" class="selectFile_btn">
+                                    </li>
+                                    <li><span id="fileError"></span></li>
+                                </ul>
+                                <% if(SubmitProt=='0000' || protocol_state=='1'){ %>
+                                <button class="uploadfile" type="submit">上传</button>
+                                <div id="submit_err"></div>
+                                <% }else { %>
+                                <button type="submit" disabled="disabled" class="btn uploadfile">已上传</button>
+                                <% } %>
+                            </form>
+                            <% }else if(Type =='wings'){ %>
+                            <form id="upload_protocol_wings" method="post" enctype="multipart/form-data">
+                                <ul class="editInfo2">
+                                    <li><input type="text" name="apkpic" id="protocol-file-name" value="" style="width:400px;"></li>
+                                    <li>
+                                        <a>选择文件</a>
+                                        <input type="file" name="filename" id="protocol-file" class="selectFile_btn">
+                                    </li>
+                                    <li><span id="fileError"></span></li>
+                                </ul>
+                                <% if(SubmitProt=='0000' || protocol_state=='1'){ %>
+                                <button class="uploadfile" type="submit">上传</button>
+                                <div id="submit_err"></div>
+                                <% }else { %>
+                                <button type="submit" disabled="disabled" class="btn uploadfile">已上传</button>
+                                <% } %>
+                            </form>
+                            <% } %>
+
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="application-3" style="font-size: 15px">
+                            <div>审核结果显示：</div>
+                            <% if(protocol_state=='0'){ %>
+                            <div>亲爱的用户，您提交的试用协议在待审核中</div>
+                            <% }else if(protocol_state=='1'){ %>
+                            <div>亲爱的用户，抱歉！您提交的试用协议审核未通过</div>
+                            <% }else { %>
+                            <div>亲爱的用户，恭喜您！您提交的试用协议审核通过了</div>
+                            <% } %>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="application-4">
+                            <div class="qa_list" class="panel-group" id="accordion">
+                                <% if (Type =='linux'){%>
+                                    <div class="item" class="panel panel-success">
+                                    <div class="panel-heading">
+                                        <div class="t" class="panel-title">
+                                            <a data-toggle="collapse" data-parent="#accordion" href="#collapseOne">    星云精准测试POC用户指导手册</a>
+                                        </div>
+                                    </div>
+                                    <div id="collapseOne" class="panel-collapse collapse">
+                                        <div class="panel-body" class="m">
+                                            <h3>第一章  POC手册使用介绍</h3>
+                                            <p>本poc手册是星云精准测试shell版本的实施指南，包含了最基本的测试环境的搭建需要准备的条件以及环境优化的指南。在实际测试中，可以根据实际的测试计划进行必要的调整。</p>
+                                            <h3>第二章  软件概况</h3>
+                                            <p>星云精准测试在测试过程中起到测试分析与计算所辅助决策的作用，以黑盒的方式自动产生白盒的数据，无需改变传统的测试流程和方法。可以帮助用户将软件测试全程进行可视化并进行深入到代码层的测试分析,其内置的智能算法可以帮助用户的开发和测试团队高效率、高质量的对应用进行测试和维护。</p>
+                                            <ul class="list-unstyled">
+                                                <li>
+                                                    <h4>一、环境准备</h4>
+                                                    <h4>星云精准测试服务器准备：</h4>
+                                                    <p >（用来安装精准测试服务端、数据库、WEB报告端）</p>
+                                                    <p>需准备一台纯净的WIN2008R2-SP1以上系统、WIN7、WIN10的台式、笔记本、服务器按项目大小和使用人数，建议4核、8G内存。</p>
+
+                                                    <h4>星云精准测试客户端准备：</h4>
+                                                    <p>测试人员的客户端需准备WINDOWS7、WIN10的系统环境(可和服务端一起) 。</p>
+
+                                                    <h4>开发/编译/运行环境准备：</h4>
+                                                    <p>为了不影响用户的正常工作，建议准备独立的编译/发布/运行环境保证POC时，星云工程师顺利的调试。</p>
+
+                                                    <h4>网络层准备：</h4>
+                                                    <p>需确保服务端、客户端、被编译项目环境以及被测项目之间网络通畅，最好无防火墙阻拦与过滤，确保mysql数据库3306、精准测试服务端口17262、17263、15555-15565通信。</p>
+
+                                                    <h4>程序的准备：</h4>
+                                                    <p>需确保服务端、客户端、被编译项目环境以及被测项目之间网络通畅，最好无防火墙阻拦与过滤，确保mysql数据库3306、精准测试服务端口17262、17263、15555-15565通信。</p>
+
+                                                    <h4>建议：</h4>
+                                                    <p>为了保证在调试配置过程中不影响用户的正常的办公时间，建议提供独立的机器设备。</p>
+                                                </li>
+                                                <li>
+                                                    <h4>二、人员要求：</h4>
+                                                    <p>代码转换星云精准测试可以采集测试数据的项目需要开发人员进行配合完成，请安排熟悉编译流程的开发人员进行协助。</p>
+                                                    <p>测试部门在使用星云精准测试过程中，代码与测试数据分析时如预见困难，则需要代码发布人员或者研发人员协助。</p>
+                                                </li>
+                                            </ul>
+
+                                            <h3>第三章  实施流程</h3>
+                                            <ul class="list-unstyled">
+                                                <li>
+                                                    <h4>1.实施人员配备</h4>
+                                                    <p>项目实施一般配备实施工程师一名负责远程技术支持。</p>
+                                                </li>
+                                                <li>
+                                                    <h4>2.部署实施时间</h4>
+                                                    <p >实施前星云测试会根据用户环境进行版本发布时间为3-5天，入场后部署+培训时间请参考第五章的POC实施具体流程与准备说明。</p>
+                                                </li>
+                                            </ul>
+
+                                            <h3>第四章  POC体验版限制</h3>
+                                            <p>星云测试体验版为部署成功后给用户20个工作日的体验期限，不限制功能，并发用户数为1-2，如有其它需求则请联系星云测试商务负责人。</p>
+
+                                            <h3>第五章 POC实施具体流程准备</h3>
+                                            <p>星云测试平台具有诸多高级分析功能，为使用户在POC过程中，更快、更好的体验星云测试平台中这些优秀功能的效果，并对整体试用项目作逐一判断总结，强烈建议用户在星云测试入场POC之前，准备相应的测试数据内容。另外，我们也列示了一个基本的项目POC时间表，期待在这段时间里，我们双方从业务到人员均能密切配合，力争使POC拿出双方较为满意的成果。</p>
+                                            <ul class="list-unstyled">
+                                                <li>
+                                                    <h4>一、星云测试高级功能数据准备说明</h4>
+                                                    <p >星云测试在POC阶段可以直观展示的功能及用户所需准备的数据如下：</p>
+                                                    <ul class="list-unstyled">
+                                                        <li>
+                                                            <h4>1、智能缺陷定位：通过测试用例的代码覆盖情况与测试用例的通过情况将缺陷定位到代码层</h4>
+                                                            <p>用户需要做的数据准备：该功能有捕获、定位、追踪的效果,用户如果想要直观的展示效果，需要准备一个运行过程中带错误的测试用例（逻辑错误或崩溃都可）。如没有此类数据，星云测试的工程师可配合其模拟一些测试数据或直接用于测试结果追踪。</p>
+                                                        </li>
+                                                        <li>
+                                                            <h4>2、全自动回归：可将被测项目代码变化情况反映到下个版本中，并能通过和测试用例进行关联，直接反映被测程序的代码回归优先级</h4>
+                                                            <p>用户需要做的数据准备：该回归功能最低需要准备2份版本的源代码，且2份代码中对比修改的代码，需要在第一个运行版本的测试用例中能执行到，如没有此类数据，星云测试的工程师可配合其模拟一些测试结果分析数据。</p>
+                                                        </li>
+                                                        <li>
+                                                            <h4>3、测试用例聚类：可对被测项目执行过的测试用例进行相似度匹配分析，并给出测试用例分配和对比情况</h4>
+                                                            <p>用户需要做的数据准备：该功能因有分组颗粒度范围的调控，为了达到比较良好的效果，需要测试用例执行数达到一定级别（最好运行几十个测试用例，且测试用例分布在不同的功能进行运行，最后该功能会把相近的操作测试用例进行划分到一组），该功能也有统计测试用例缺陷范围的信息，用户如果要看次效果，可以在同一个功能的几个测试用例中建立相同缺陷，该功能会对其进行缺陷范围分组计算。如没有此类数据，星云测试的工程师可配合其模拟一些测试结果分析数据。</p>
+                                                        </li>
+                                                        <li>
+                                                            <h4>4、智能缺陷定位：通过测试用例的代码覆盖情况与测试用例的通过情况将缺陷定位到代码层</h4>
+                                                            <p>用户需要做的数据准备：该功能需要通过一定量的测试用例（测试用例覆盖被测功能的颗粒度越细，精准度越高）针对某一个被测功能点且该被测功能点中存在缺陷，进行统计分析缺陷所以在的代码。如没有此类数据，星云测试的工程师可配合其模拟一些测试结果分析数据。</p>
+                                                        </li>
+                                                        <li>
+                                                            <h4>5、与自动化工具对接：星云测试提供集成好的接口程序供其自动化脚本调用</h4>
+                                                            <p>用户需要做的数据准备：需要有自动化脚本，且对接过程中需要自动化平台或自动化脚本的相关人员配合星云测试进行调试，星云本身提供封装好的程序只需在WINDOWS或者LINUX下可被自动化工具或平台能调用其命令就可，星云的命令会在自动化脚本的头与尾添加相应的数据采集命令，不会影响测试用例本身的内容。</p>
+                                                        </li>
+                                                    </ul>
+
+                                                </li>
+                                                <li>
+                                                    <h4>二、星云测试POC相关时间点安排说明</h4>
+                                                    <p>星云测试现在对外的产品线有(Shell、Horn、Paw)，整个POC分为如下几个阶段</p>
+                                                    <ul>
+                                                        <li>
+                                                            <h4>第1阶段产品安装部署：一般部署时间为半天-1天左右</h4>
+                                                            <p>产品安装部署：该阶段主要是安装星云产品所需要的组件以及相关内容，建议用户准备环境时，最好给予一个比较干净的系统环境，免于安装或使用过程中会出现各类安装与使用问题。（星云服务器系统：WINDOWS2008R2-SR1以上，CPU4核以上，内存8G以上）该配置为建议配置，如被测项目规模较大则需要进行相应的提高。</p>
+                                                            <p>在产品安装以及后续的调试过程中，建议给星云测试工程师准备台独立的操作机，这样星云测试工程师能有效的独立完成安装以及后期问题的调试，避免影响到用户正常使用。</p>
+                                                        </li>
+
+                                                        <li>
+                                                            <h4>第2阶段用户被测项目插装编译：一般时间为半天-1.5周左右</h4>
+                                                            <p>用户被测项目插装编译：该功能因和用户的实际环境有密切相关，包括代码的语法、框架、部署环境、使用场景等，星云测试建议为了不干扰用户日常的工作的情况下给予一台空闲可调式的项目运行环境与编译打包环境（需要相关部署人员配合星云测试工程师进行该项操作），在打包编译过程中，星云测试人员有可能需要针对用户的特殊环境进行版本的更新变动，如用户这边有权限控制等，请用户积极配合变动版本的发布。</p>
+                                                        </li>
+
+                                                        <li>
+                                                            <h4>第3阶段为测试数据录入：一般时间为1天-1周左右</h4>
+                                                            <p>测试数据录入：用户可根据自己的需要以及测试数据的量进行工作安排，此数据的录入需要用户的测试人员进去操作或通过自动化的形式进行，星云测试的工程师会配合其指导。</p>
+                                                        </li>
+
+                                                        <li>
+                                                            <h4>第4阶段为测试数据分析：一般时间为1天-1.5周左右</h4>
+                                                            <p>测试数据分析：星云测试的工程师会为用户的测试结果进行功能上的整理与数据指导，并配合其出一份功能数据结果的分析报告，如报告中有某些高级功能需要特别模拟数据情况，星云测试工程师会配合其进行。</p>
+                                                        </li>
+
+                                                        <li>
+                                                            <h4>第5阶段为简单使用培训：一般时间为1天-2天</h4>
+                                                            <p>简单使用培训：星云测试的工程师其实在各个阶段中就会为客户解答其相关性的问题，以及操作过程中不解除，但是为了更好的让用户进行使用操作，星云测试工程师还会做个简单的培训，并编写相应的部署、使用的手册给予用户。</p>
+                                                        </li>
+
+                                                    </ul>
+                                                </li>
+
+                                            </ul>
+                                        </div>
+                                        <a class="btn" href="/download/poc_shell" style="text-decoration: none;">下载</a>
+                                    </div>
+
+                                </div>
+                                <% }else if(Type == 'j2ee'){ %>
+                                    <div class="item" class="panel panel-success">
+                                    <div class="panel-heading">
+                                        <div class="t" class="panel-title">
+                                            <a data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">   星云精准测试POC用户指导手册（j2ee版）</a>
+                                        </div>
+                                    </div>
+                                    <div id="collapseTwo" class="panel-collapse collapse">
+                                        <div class="panel-body" class="m">
+                                            <h3>第一章  POC手册使用介绍</h3>
+                                            <p>本poc手册是星云精准测试j2ee版本的实施指南，包含了最基本的测试环境的搭建需要准备的条件以及环境优化的指南。在实际测试中，可以根据实际的测试计划进行必要的调整。</p>
+                                            <h3>第二章  软件概况</h3>
+                                            <p>星云精准测试在测试过程中起到测试分析与计算所辅助决策的作用，以黑盒的方式自动产生白盒的数据，无需改变传统的测试流程和方法。可以帮助用户将软件测试全程进行可视化并进行深入到代码层的测试分析,其内置的智能算法可以帮助用户的开发和测试团队高效率、高质量的对应用进行测试和维护。</p>
+                                            <ul class="list-unstyled">
+                                                <li>
+                                                    <h4>一、环境准备</h4>
+                                                    <h4>星云精准测试服务器准备：</h4>
+                                                    <p >（用来安装精准测试服务端、数据库、WEB报告端）</p>
+                                                    <p>需准备一台纯净的WIN2008R2-SP1以上系统、WIN7、WIN10的台式、笔记本、服务器按项目大小和使用人数，建议4核、8G内存。</p>
+
+                                                    <h4>星云精准测试客户端准备：</h4>
+                                                    <p>测试人员的客户端需准备WINDOWS7、WIN10的系统环境(可和服务端一起) 。</p>
+
+                                                    <h4>开发/编译/运行环境准备：</h4>
+                                                    <p>为了不影响用户的正常工作，建议准备独立的编译/发布/运行环境保证POC时，星云工程师顺利的调试。</p>
+
+                                                    <h4>网络层准备：</h4>
+                                                    <p>需确保服务端、客户端、被编译项目环境以及被测项目之间网络通畅，最好无防火墙阻拦与过滤，确保mysql数据库3306、精准测试服务端口17262、17263、15555-15565通信。</p>
+
+                                                    <h4>程序的准备：</h4>
+                                                    <p>需确保服务端、客户端、被编译项目环境以及被测项目之间网络通畅，最好无防火墙阻拦与过滤，确保mysql数据库3306、精准测试服务端口17262、17263、15555-15565通信。</p>
+
+                                                    <h4>建议：</h4>
+                                                    <p>为了保证在调试配置过程中不影响用户的正常的办公时间，建议提供独立的机器设备。</p>
+                                                </li>
+                                                <li>
+                                                    <h4>二、人员要求：</h4>
+                                                    <p>代码转换星云精准测试可以采集测试数据的项目需要开发人员进行配合完成，请安排熟悉编译流程的开发人员进行协助。</p>
+                                                    <p>测试部门在使用星云精准测试过程中，代码与测试数据分析时如预见困难，则需要代码发布人员或者研发人员协助。</p>
+                                                </li>
+                                            </ul>
+
+                                            <h3>第三章  实施流程</h3>
+                                            <ul class="list-unstyled">
+                                                <li>
+                                                    <h4>1.实施人员配备</h4>
+                                                    <p>项目实施一般配备实施工程师一名负责远程技术支持。</p>
+                                                </li>
+                                                <li>
+                                                    <h4>2.部署实施时间</h4>
+                                                    <p >实施前星云测试会根据用户环境进行版本发布时间为3-5天，入场后部署+培训时间请参考第五章的POC实施具体流程与准备说明。</p>
+                                                </li>
+                                            </ul>
+
+                                            <h3>第四章  POC体验版限制</h3>
+                                            <p>星云测试体验版为部署成功后给用户20个工作日的体验期限，不限制功能，并发用户数为1-2，如有其它需求则请联系星云测试商务负责人。</p>
+
+                                            <h3>第五章 POC实施具体流程准备</h3>
+                                            <p>星云测试平台具有诸多高级分析功能，为使用户在POC过程中，更快、更好的体验星云测试平台中这些优秀功能的效果，并对整体试用项目作逐一判断总结，强烈建议用户在星云测试入场POC之前，准备相应的测试数据内容。另外，我们也列示了一个基本的项目POC时间表，期待在这段时间里，我们双方从业务到人员均能密切配合，力争使POC拿出双方较为满意的成果。</p>
+                                            <ul class="list-unstyled">
+                                                <li>
+                                                    <h4>一、星云测试高级功能数据准备说明</h4>
+                                                    <p >星云测试在POC阶段可以直观展示的功能及用户所需准备的数据如下：</p>
+                                                    <ul class="list-unstyled">
+                                                        <li>
+                                                            <h4>1、智能缺陷定位：通过测试用例的代码覆盖情况与测试用例的通过情况将缺陷定位到代码层</h4>
+                                                            <p>用户需要做的数据准备：该功能有捕获、定位、追踪的效果,用户如果想要直观的展示效果，需要准备一个运行过程中带错误的测试用例（逻辑错误或崩溃都可）。如没有此类数据，星云测试的工程师可配合其模拟一些测试数据或直接用于测试结果追踪。</p>
+                                                        </li>
+                                                        <li>
+                                                            <h4>2、全自动回归：可将被测项目代码变化情况反映到下个版本中，并能通过和测试用例进行关联，直接反映被测程序的代码回归优先级</h4>
+                                                            <p>用户需要做的数据准备：该回归功能最低需要准备2份版本的源代码，且2份代码中对比修改的代码，需要在第一个运行版本的测试用例中能执行到，如没有此类数据，星云测试的工程师可配合其模拟一些测试结果分析数据。</p>
+                                                        </li>
+                                                        <li>
+                                                            <h4>3、测试用例聚类：可对被测项目执行过的测试用例进行相似度匹配分析，并给出测试用例分配和对比情况</h4>
+                                                            <p>用户需要做的数据准备：该功能因有分组颗粒度范围的调控，为了达到比较良好的效果，需要测试用例执行数达到一定级别（最好运行几十个测试用例，且测试用例分布在不同的功能进行运行，最后该功能会把相近的操作测试用例进行划分到一组），该功能也有统计测试用例缺陷范围的信息，用户如果要看次效果，可以在同一个功能的几个测试用例中建立相同缺陷，该功能会对其进行缺陷范围分组计算。如没有此类数据，星云测试的工程师可配合其模拟一些测试结果分析数据。</p>
+                                                        </li>
+                                                        <li>
+                                                            <h4>4、智能缺陷定位：通过测试用例的代码覆盖情况与测试用例的通过情况将缺陷定位到代码层</h4>
+                                                            <p>用户需要做的数据准备：该功能需要通过一定量的测试用例（测试用例覆盖被测功能的颗粒度越细，精准度越高）针对某一个被测功能点且该被测功能点中存在缺陷，进行统计分析缺陷所以在的代码。如没有此类数据，星云测试的工程师可配合其模拟一些测试结果分析数据。</p>
+                                                        </li>
+                                                        <li>
+                                                            <h4>5、与自动化工具对接：星云测试提供集成好的接口程序供其自动化脚本调用</h4>
+                                                            <p>用户需要做的数据准备：需要有自动化脚本，且对接过程中需要自动化平台或自动化脚本的相关人员配合星云测试进行调试，星云本身提供封装好的程序只需在WINDOWS或者LINUX下可被自动化工具或平台能调用其命令就可，星云的命令会在自动化脚本的头与尾添加相应的数据采集命令，不会影响测试用例本身的内容。</p>
+                                                        </li>
+                                                    </ul>
+
+                                                </li>
+                                                <li>
+                                                    <h4>二、星云测试POC相关时间点安排说明</h4>
+                                                    <p>星云测试现在对外的产品线有(Shell、Horn、Paw)，整个POC分为如下几个阶段</p>
+                                                    <ul>
+                                                        <li>
+                                                            <h4>第1阶段产品安装部署：一般部署时间为半天-1天左右</h4>
+                                                            <p>产品安装部署：该阶段主要是安装星云产品所需要的组件以及相关内容，建议用户准备环境时，最好给予一个比较干净的系统环境，免于安装或使用过程中会出现各类安装与使用问题。（星云服务器系统：WINDOWS2008R2-SR1以上，CPU4核以上，内存8G以上）该配置为建议配置，如被测项目规模较大则需要进行相应的提高。</p>
+                                                            <p>在产品安装以及后续的调试过程中，建议给星云测试工程师准备台独立的操作机，这样星云测试工程师能有效的独立完成安装以及后期问题的调试，避免影响到用户正常使用。</p>
+                                                        </li>
+
+                                                        <li>
+                                                            <h4>第2阶段用户被测项目插装编译：一般时间为半天-1.5周左右</h4>
+                                                            <p>用户被测项目插装编译：该功能因和用户的实际环境有密切相关，包括代码的语法、框架、部署环境、使用场景等，星云测试建议为了不干扰用户日常的工作的情况下给予一台空闲可调式的项目运行环境与编译打包环境（需要相关部署人员配合星云测试工程师进行该项操作），在打包编译过程中，星云测试人员有可能需要针对用户的特殊环境进行版本的更新变动，如用户这边有权限控制等，请用户积极配合变动版本的发布。</p>
+                                                        </li>
+
+                                                        <li>
+                                                            <h4>第3阶段为测试数据录入：一般时间为1天-1周左右</h4>
+                                                            <p>测试数据录入：用户可根据自己的需要以及测试数据的量进行工作安排，此数据的录入需要用户的测试人员进去操作或通过自动化的形式进行，星云测试的工程师会配合其指导。</p>
+                                                        </li>
+
+                                                        <li>
+                                                            <h4>第4阶段为测试数据分析：一般时间为1天-1.5周左右</h4>
+                                                            <p>测试数据分析：星云测试的工程师会为用户的测试结果进行功能上的整理与数据指导，并配合其出一份功能数据结果的分析报告，如报告中有某些高级功能需要特别模拟数据情况，星云测试工程师会配合其进行。</p>
+                                                        </li>
+
+                                                        <li>
+                                                            <h4>第5阶段为简单使用培训：一般时间为1天-2天</h4>
+                                                            <p>简单使用培训：星云测试的工程师其实在各个阶段中就会为客户解答其相关性的问题，以及操作过程中不解除，但是为了更好的让用户进行使用操作，星云测试工程师还会做个简单的培训，并编写相应的部署、使用的手册给予用户。</p>
+                                                        </li>
+
+                                                    </ul>
+                                                </li>
+
+                                            </ul>
+                                        </div>
+                                        <a class="btn" href="/download/poc_j2ee" style="text-decoration: none;">下载</a>
+                                    </div>
+
+                                </div>
+                                <% }else { %>
+                                <div class="item" class="panel panel-success">
+                                    <div class="panel-heading">
+                                        <div class="t" class="panel-title">
+                                            <a data-toggle="collapse" data-parent="#accordion" href="#collapseThree" style="display: none">   星云精准测试POC用户指导手册（wings）</a>
+                                        </div>
+                                    </div>
+                                    <div id="collapseThree" class="panel-collapse collapse">
+                                        <div class="panel-body" class="m">
+                                            <h3>第一章  POC手册使用介绍</h3>
+                                            <p>本poc手册是星云精准测试j2ee版本的实施指南，包含了最基本的测试环境的搭建需要准备的条件以及环境优化的指南。在实际测试中，可以根据实际的测试计划进行必要的调整。</p>
+                                            <h3>第二章  软件概况</h3>
+                                            <p>星云精准测试在测试过程中起到测试分析与计算所辅助决策的作用，以黑盒的方式自动产生白盒的数据，无需改变传统的测试流程和方法。可以帮助用户将软件测试全程进行可视化并进行深入到代码层的测试分析,其内置的智能算法可以帮助用户的开发和测试团队高效率、高质量的对应用进行测试和维护。</p>
+                                            <ul class="list-unstyled">
+                                                <li>
+                                                    <h4>一、环境准备</h4>
+                                                    <h4>星云精准测试服务器准备：</h4>
+                                                    <p >（用来安装精准测试服务端、数据库、WEB报告端）</p>
+                                                    <p>需准备一台纯净的WIN2008R2-SP1以上系统、WIN7、WIN10的台式、笔记本、服务器按项目大小和使用人数，建议4核、8G内存。</p>
+
+                                                    <h4>星云精准测试客户端准备：</h4>
+                                                    <p>测试人员的客户端需准备WINDOWS7、WIN10的系统环境(可和服务端一起) 。</p>
+
+                                                    <h4>开发/编译/运行环境准备：</h4>
+                                                    <p>为了不影响用户的正常工作，建议准备独立的编译/发布/运行环境保证POC时，星云工程师顺利的调试。</p>
+
+                                                    <h4>网络层准备：</h4>
+                                                    <p>需确保服务端、客户端、被编译项目环境以及被测项目之间网络通畅，最好无防火墙阻拦与过滤，确保mysql数据库3306、精准测试服务端口17262、17263、15555-15565通信。</p>
+
+                                                    <h4>程序的准备：</h4>
+                                                    <p>需确保服务端、客户端、被编译项目环境以及被测项目之间网络通畅，最好无防火墙阻拦与过滤，确保mysql数据库3306、精准测试服务端口17262、17263、15555-15565通信。</p>
+
+                                                    <h4>建议：</h4>
+                                                    <p>为了保证在调试配置过程中不影响用户的正常的办公时间，建议提供独立的机器设备。</p>
+                                                </li>
+                                                <li>
+                                                    <h4>二、人员要求：</h4>
+                                                    <p>代码转换星云精准测试可以采集测试数据的项目需要开发人员进行配合完成，请安排熟悉编译流程的开发人员进行协助。</p>
+                                                    <p>测试部门在使用星云精准测试过程中，代码与测试数据分析时如预见困难，则需要代码发布人员或者研发人员协助。</p>
+                                                </li>
+                                            </ul>
+
+                                            <h3>第三章  实施流程</h3>
+                                            <ul class="list-unstyled">
+                                                <li>
+                                                    <h4>1.实施人员配备</h4>
+                                                    <p>项目实施一般配备实施工程师一名负责远程技术支持。</p>
+                                                </li>
+                                                <li>
+                                                    <h4>2.部署实施时间</h4>
+                                                    <p >实施前星云测试会根据用户环境进行版本发布时间为3-5天，入场后部署+培训时间请参考第五章的POC实施具体流程与准备说明。</p>
+                                                </li>
+                                            </ul>
+
+                                            <h3>第四章  POC体验版限制</h3>
+                                            <p>星云测试体验版为部署成功后给用户20个工作日的体验期限，不限制功能，并发用户数为1-2，如有其它需求则请联系星云测试商务负责人。</p>
+
+                                            <h3>第五章 POC实施具体流程准备</h3>
+                                            <p>星云测试平台具有诸多高级分析功能，为使用户在POC过程中，更快、更好的体验星云测试平台中这些优秀功能的效果，并对整体试用项目作逐一判断总结，强烈建议用户在星云测试入场POC之前，准备相应的测试数据内容。另外，我们也列示了一个基本的项目POC时间表，期待在这段时间里，我们双方从业务到人员均能密切配合，力争使POC拿出双方较为满意的成果。</p>
+                                            <ul class="list-unstyled">
+                                                <li>
+                                                    <h4>一、星云测试高级功能数据准备说明</h4>
+                                                    <p >星云测试在POC阶段可以直观展示的功能及用户所需准备的数据如下：</p>
+                                                    <ul class="list-unstyled">
+                                                        <li>
+                                                            <h4>1、智能缺陷定位：通过测试用例的代码覆盖情况与测试用例的通过情况将缺陷定位到代码层</h4>
+                                                            <p>用户需要做的数据准备：该功能有捕获、定位、追踪的效果,用户如果想要直观的展示效果，需要准备一个运行过程中带错误的测试用例（逻辑错误或崩溃都可）。如没有此类数据，星云测试的工程师可配合其模拟一些测试数据或直接用于测试结果追踪。</p>
+                                                        </li>
+                                                        <li>
+                                                            <h4>2、全自动回归：可将被测项目代码变化情况反映到下个版本中，并能通过和测试用例进行关联，直接反映被测程序的代码回归优先级</h4>
+                                                            <p>用户需要做的数据准备：该回归功能最低需要准备2份版本的源代码，且2份代码中对比修改的代码，需要在第一个运行版本的测试用例中能执行到，如没有此类数据，星云测试的工程师可配合其模拟一些测试结果分析数据。</p>
+                                                        </li>
+                                                        <li>
+                                                            <h4>3、测试用例聚类：可对被测项目执行过的测试用例进行相似度匹配分析，并给出测试用例分配和对比情况</h4>
+                                                            <p>用户需要做的数据准备：该功能因有分组颗粒度范围的调控，为了达到比较良好的效果，需要测试用例执行数达到一定级别（最好运行几十个测试用例，且测试用例分布在不同的功能进行运行，最后该功能会把相近的操作测试用例进行划分到一组），该功能也有统计测试用例缺陷范围的信息，用户如果要看次效果，可以在同一个功能的几个测试用例中建立相同缺陷，该功能会对其进行缺陷范围分组计算。如没有此类数据，星云测试的工程师可配合其模拟一些测试结果分析数据。</p>
+                                                        </li>
+                                                        <li>
+                                                            <h4>4、智能缺陷定位：通过测试用例的代码覆盖情况与测试用例的通过情况将缺陷定位到代码层</h4>
+                                                            <p>用户需要做的数据准备：该功能需要通过一定量的测试用例（测试用例覆盖被测功能的颗粒度越细，精准度越高）针对某一个被测功能点且该被测功能点中存在缺陷，进行统计分析缺陷所以在的代码。如没有此类数据，星云测试的工程师可配合其模拟一些测试结果分析数据。</p>
+                                                        </li>
+                                                        <li>
+                                                            <h4>5、与自动化工具对接：星云测试提供集成好的接口程序供其自动化脚本调用</h4>
+                                                            <p>用户需要做的数据准备：需要有自动化脚本，且对接过程中需要自动化平台或自动化脚本的相关人员配合星云测试进行调试，星云本身提供封装好的程序只需在WINDOWS或者LINUX下可被自动化工具或平台能调用其命令就可，星云的命令会在自动化脚本的头与尾添加相应的数据采集命令，不会影响测试用例本身的内容。</p>
+                                                        </li>
+                                                    </ul>
+
+                                                </li>
+                                                <li>
+                                                    <h4>二、星云测试POC相关时间点安排说明</h4>
+                                                    <p>星云测试现在对外的产品线有(Shell、Horn、Paw)，整个POC分为如下几个阶段</p>
+                                                    <ul>
+                                                        <li>
+                                                            <h4>第1阶段产品安装部署：一般部署时间为半天-1天左右</h4>
+                                                            <p>产品安装部署：该阶段主要是安装星云产品所需要的组件以及相关内容，建议用户准备环境时，最好给予一个比较干净的系统环境，免于安装或使用过程中会出现各类安装与使用问题。（星云服务器系统：WINDOWS2008R2-SR1以上，CPU4核以上，内存8G以上）该配置为建议配置，如被测项目规模较大则需要进行相应的提高。</p>
+                                                            <p>在产品安装以及后续的调试过程中，建议给星云测试工程师准备台独立的操作机，这样星云测试工程师能有效的独立完成安装以及后期问题的调试，避免影响到用户正常使用。</p>
+                                                        </li>
+
+                                                        <li>
+                                                            <h4>第2阶段用户被测项目插装编译：一般时间为半天-1.5周左右</h4>
+                                                            <p>用户被测项目插装编译：该功能因和用户的实际环境有密切相关，包括代码的语法、框架、部署环境、使用场景等，星云测试建议为了不干扰用户日常的工作的情况下给予一台空闲可调式的项目运行环境与编译打包环境（需要相关部署人员配合星云测试工程师进行该项操作），在打包编译过程中，星云测试人员有可能需要针对用户的特殊环境进行版本的更新变动，如用户这边有权限控制等，请用户积极配合变动版本的发布。</p>
+                                                        </li>
+
+                                                        <li>
+                                                            <h4>第3阶段为测试数据录入：一般时间为1天-1周左右</h4>
+                                                            <p>测试数据录入：用户可根据自己的需要以及测试数据的量进行工作安排，此数据的录入需要用户的测试人员进去操作或通过自动化的形式进行，星云测试的工程师会配合其指导。</p>
+                                                        </li>
+
+                                                        <li>
+                                                            <h4>第4阶段为测试数据分析：一般时间为1天-1.5周左右</h4>
+                                                            <p>测试数据分析：星云测试的工程师会为用户的测试结果进行功能上的整理与数据指导，并配合其出一份功能数据结果的分析报告，如报告中有某些高级功能需要特别模拟数据情况，星云测试工程师会配合其进行。</p>
+                                                        </li>
+
+                                                        <li>
+                                                            <h4>第5阶段为简单使用培训：一般时间为1天-2天</h4>
+                                                            <p>简单使用培训：星云测试的工程师其实在各个阶段中就会为客户解答其相关性的问题，以及操作过程中不解除，但是为了更好的让用户进行使用操作，星云测试工程师还会做个简单的培训，并编写相应的部署、使用的手册给予用户。</p>
+                                                        </li>
+
+                                                    </ul>
+                                                </li>
+
+                                            </ul>
+                                        </div>
+                                        <a class="btn" href="/download/poc_wings" style="text-decoration: none;">下载</a>
+                                    </div>
+                                </div>
+                                <% } %>
+
+                            </div>
+                        </div>
+
+                        <div role="tabpanel" class="tab-pane" id="application-5" style="font-size: 15px">
+                            <% if(protocol_state=='0'){ %>
+                            <div>待审核</div>
+                            <% }else if(protocol_state=='1'){ %>
+                            <div>审核未通过</div>
+                            <% }else { %>
+                                <% if (Type =='j2ee' || Type == 'linux'){%>
+                                    <!--星云测试安装必要组件下载列表-->
+                                    <div>
+                                        <table   class=" table table-bordered table-hover">
+                                            <thead>
+                                            <tr>
+                                                <th>序号</th>
+                                                <th>软件名称</th>
+                                                <th>发布时间</th>
+                                                <th>操作</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>星云测试版本安装必要组件</td>
+                                                <td>2019-10-11 18:54:24</td>
+                                                <td><a href="/downloadModule/<%= Type %>">下载</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>demo演示项目</td>
+                                                <td>2019-10-11 18:54:24</td>
+                                                <td><a href="/downloadDemoPro/<%= Type %>">下载</a></td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                <% }%>
+
+                                <% if (Type =='j2ee'){%>
+                                <select type="text" id="j2ee_downloadList" name="j2ee_downloadList" style="width:300px" ></select>
+                                <div class="btnbox btn" id= "j2ee_downloadversion" style="margin-top:auto">下载</div>
+
+                                <div>
+                                    <table  id="tab_downloadJ2eeList"></table>
+                                </div>
+                            <!--<a href="/godownLoadDetailInfo/1">详情</a>-->
+
+                                <% }else if(Type =='linux'){%>
+                                <select type="text" id="linux_downloadList" name="linux_downloadList" style="width:300px"></select>
+                                <div class="btnbox btn" id= "linux_downloadversion" style="margin-top:auto">下载</div>
+
+                                <div>
+                                    <table  id="tab_downloadLinuxList"></table>
+                                </div>
+                                <% }else if(Type == 'wings'){ %>
+                                <div>
+                                    <table  id="tab_downloadWingsList"></table>
+                                </div>
+                                <% } %>
+
+
+                            <% } %>
+                        </div>
+
+                        <div role="tabpanel" class="tab-pane" id="application-6" style="margin:50px 30px">
+                            <div class="row">
+                                <!--<div class="col-xs-1 col-sm-1 col-md-1"></div>-->
+                                <div class="col-xs-4 col-sm-4 col-md-4">
+                                    <div class="row">
+                                        <div class="col-xs-1 col-sm-1 col-md-1"></div>
+                                        <a href="http://wpa.qq.com/msgrd?v=3&uin=1953892121&site=qq&menu=yes">
+                                            <div class="col-xs-10 col-sm-10 col-md-10 contactus">
+                                                <div class="row">
+                                                    <div class="col-xs-3 col-sm-3 col-md-3"><img src="../images/enterprise/QQ.png" /></div>
+                                                        <div class="col-xs-9 col-sm-9 col-md-9" >1953892121</div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                        <div class="col-xs-1 col-sm-1 col-md-1"></div>
+                                    </div>
+                                </div>
+
+                                <div class="col-xs-3 col-sm-3 col-md-3">
+                                    <div class="row">
+                                        <div class="col-xs-1 col-sm-1 col-md-1"></div>
+                                        <div class="col-xs-11 col-sm-11 col-md-11 contactus">
+                                            <div class="row">
+                                                <div class="col-xs-3 col-sm-3 col-md-3"><img src="../images/enterprise/phone.png" /></div>
+                                                <div class="col-xs-9 col-sm-9 col-md-9" >18017932990</div>
+                                            </div>
+                                        </div>
+                                        <!--<div class="col-xs-1 col-sm-1 col-md-1"></div>-->
+                                    </div>
+                                </div>
+
+                                <div class="col-xs-5 col-sm-5 col-md-5">
+                                    <div class="row">
+                                        <!--<div class="col-xs-1 col-sm-1 col-md-1"></div>-->
+                                        <div class="col-xs-10 col-sm-10 col-md-10 contactus">
+                                            <div class="row">
+                                                <div class="col-xs-3 col-sm-3 col-md-3"><img src="../images/enterprise/email.png" /></div>
+                                                <div class="col-xs-9 col-sm-9 col-md-9"  style="font-size: 13px;">contact01@threadingtest.com</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                </div>
+                <div role="tabpanel" class="tab-pane" id="trial-2" style="min-height: 640px !important;font-size: 15px">
+                    <% if(SubmitProt=='0000'){ %>
+                    <div>请先提交试用协议</div>
+                    <% }else { %>
+                    <% if(protocol_state=='0'){ %>
+                    <div>正在审核协议，请等待</div>
+                    <% }else if(protocol_state=='1'){ %>
+                    <div>协议未通过，请重新提交</div>
+                    <% }else { %>
+                    <p>创建项目，项目名称，项目概况</p>
+                    <form id="create_project" method="post">
+                        <% if(project_state=='0000'){ %>
+                        <div>
+                            <div class="editInfo1"><span>项目名称：</span><span><input type="text" id="project_name" name="project_name" style="width:300px; margin-bottom: 20px;"/></span></div>
+                            <div><span>项目概况：</span><span><textarea rows="10" cols="60" id="project_detial" name="project_detial"></textarea></span></div>
+                            <span id="createError"></span>
+                        </div>
+                        <button class="btn" type="submit">创建</button>
+                        <div>
+                            <span id="project_type" style="display: none"><%=Type%></span>
+                        </div>
+                        <div id="submitproject_err"></div>
+                        <% }else { %>
+                        <div>
+                            <div class="editInfo1"><span>项目名称：</span><span><%=project_name %></span></div>
+                            <div><span>项目概况：</span><span><pre><%=project_detial %></pre></span></div>
+                        </div>
+                        <button type="submit" disabled="disabled" class="btn uploadfile">已创建</button>
+                        <% } %>
+                    </form>
+                    <% } %>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+        <!-- END INFO BLOCK -->
+    </div>
+</div>
+<!--END CONTENT -->
+<% include footer.html %>
+<% include right-href.html %>
+
+
+<!--[if lt IE 9]>
+<script src="/plugins/respond.min.js"></script>
+<![endif]-->
+<script src="/plugins/jquery-1.10.2.min.js" type="text/javascript"></script>
+<script src="/plugins/jquery.form.js" type="text/javascript"></script>
+<script type="text/javascript" src="/javascripts/main.js"></script>
+
+<script src="/plugins/bootstrap/js/bootstrap-table.min.js" type="text/javascript"></script>
+<script src="/plugins/bootstrap/js/bootstrap-table-zh-CN.min.js" type="text/javascript"></script>
+<script src="/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+<!--<script src="/plugins/bootstrap/js/bootstrap-table-export.min.js" type="text/javascript"></script>-->
+<script src="/javascripts/enterprise.js" type="text/javascript"></script>
+<script type="text/javascript">
+    $('.topnav li').each(function(index) {
+        if(index ==1)
+        {
+            $(this).addClass("on");
+        }
+        else
+        {
+            $("this").removeClass("on");
+        }
+    });
+</script>
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d3e7c3a19db9726e0657478dc875c9fc";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+</body>
+
+</html>
+
+
